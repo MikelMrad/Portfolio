@@ -97,6 +97,16 @@ export const CV_AR: CvContent = {
   PROJECTS: [
     {
       ...EN.PROJECTS[0],
+      headline: "عمارة وتطوير عقاري / ثنائي اللغة EN · AR",
+      role:     "تصميم وتطوير",
+      body: [
+        "موقع ثنائي اللغة، إنكليزي / عربي، لشركة عمارة وتطوير عقاري، أُعيد بناؤه من نموذج ثابت معتمد: 39 مساراً تُصدَّر كـ 78 صفحة ثابتة على Cloudflare Workers، مع RTL عبر Emotion cache وإضافة stylis-plugin-rtl.",
+        "متجر للشقق المعروضة للبيع بثمانية فلاتر تُحفَظ في رابط الصفحة ومغطّاة باختبارات Vitest، وصفحات للشقق مع عارض صور واستفسار عبر واتساب مكتوب مسبقاً لكل شقة.",
+        "تمرير سلس عبر Lenis للفأرة ولوحة اللمس فقط، ومؤشر مخصّص بنمط دمج، وسكربت Playwright يقارن كل مسار بالنموذج على ثلاثة عروض.",
+      ],
+    },
+    {
+      ...EN.PROJECTS[1],
       headline: "موقع وكالة / ثنائي اللغة EN · AR",
       role:     "منصة ويب مخصّصة",
       body: [
@@ -106,7 +116,7 @@ export const CV_AR: CvContent = {
       ],
     },
     {
-      ...EN.PROJECTS[1],
+      ...EN.PROJECTS[2],
       headline: "تجارة إلكترونية / الطلب عبر واتساب",
       role:     "مطوّر منفرد",
       body: [
@@ -115,7 +125,7 @@ export const CV_AR: CvContent = {
       ],
     },
     {
-      ...EN.PROJECTS[2],
+      ...EN.PROJECTS[3],
       headline: "تجارة إلكترونية / SHOPIFY",
       role:     "عمل حر",
       year:     "كانون الثاني 2026",
@@ -125,7 +135,7 @@ export const CV_AR: CvContent = {
       ],
     },
     {
-      ...EN.PROJECTS[3],
+      ...EN.PROJECTS[4],
       headline: "تجارة إلكترونية / SHOPIFY",
       role:     "شريك مؤسّس ومطوّر",
       year:     "منذ 2022",

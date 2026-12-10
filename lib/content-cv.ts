@@ -104,6 +104,26 @@ const ROLES: Role[] = [
 const PROJECTS: Project[] = [
   {
     num:      "01",
+    title:    "SYLYS\nGROUP",
+    headline: "ARCHITECTURE & REAL ESTATE / BILINGUAL EN · AR",
+    role:     "DESIGN & DEVELOPMENT",
+    year:     "2026",
+    url:      "https://sylysgroup.com",
+    images: [
+      "/images/work/sylys-01.webp",
+      "/images/work/sylys-02.webp",
+      "/images/work/sylys-03.webp",
+      "/images/work/sylys-04.webp",
+    ],
+    stack:  ["NEXT.JS 16", "MUI 9", "EMOTION", "CLOUDFLARE"],
+    body: [
+      "Bilingual English / Arabic site for an architecture and real estate developer, rebuilt from an approved static mockup: 39 routes exported as 78 static pages on Cloudflare Workers, with RTL through a stylis-plugin-rtl Emotion cache.",
+      "A homes-for-sale store with eight filters held in the query string and unit-tested with Vitest, plus apartment pages with a lightbox and a WhatsApp enquiry prefilled per unit.",
+      "Lenis smooth scroll on fine pointers only, a custom blend-mode cursor, and a Playwright script that compares every route against the mockup at three widths.",
+    ],
+  },
+  {
+    num:      "02",
     title:    "BRAND\nATELIER",
     headline: "AGENCY SITE / BILINGUAL EN · AR",
     role:     "CUSTOM WEB PLATFORM",
@@ -123,7 +143,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    num:      "02",
+    num:      "03",
     title:    "VINYLIZED",
     headline: "E-COMMERCE / ORDER-TO-WHATSAPP",
     role:     "SOLO DEVELOPER",
@@ -142,7 +162,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    num:      "03",
+    num:      "04",
     title:    "UNCLE J\nNUTRITION",
     headline: "E-COMMERCE / SHOPIFY",
     role:     "FREELANCE",
@@ -161,7 +181,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    num:      "04",
+    num:      "05",
     title:    "THE\nOUTLETS",
     headline: "E-COMMERCE / SHOPIFY",
     role:     "CO-FOUNDER & DEVELOPER",

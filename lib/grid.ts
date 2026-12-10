@@ -210,14 +210,13 @@ export const CV_LAYOUTS: Record<CvTabId, Map> = {
     latest:     { col: [9, 4],  row: [4, 5] },
     experience: { col: [1, 5],  row: [5, 4] },
   },
+  // The projects are the shelf, as on the business site, so the tab holds
+  // any number of them without re-tiling.
   work: {
-    identity:     { col: [1, 3],  row: [1, 2] },
-    "work-meta":  { col: [1, 3],  row: [3, 2] },
-    "project-01": { col: [4, 5],  row: [1, 4] },
-    "project-02": { col: [9, 4],  row: [1, 4] },
-    cv:           { col: [1, 3],  row: [5, 4] },
-    "project-03": { col: [4, 5],  row: [5, 4] },
-    "project-04": { col: [9, 4],  row: [5, 4] },
+    identity:    { col: [1, 3], row: [1, 2] },
+    "work-meta": { col: [1, 3], row: [3, 2] },
+    cv:          { col: [1, 3], row: [5, 4] },
+    projects:    { col: [4, 9], row: [1, 8] },
   },
   // Four tall columns rather than wide bands: 12 chips need to wrap to fill a
   // card, and a 9-wide box just puts them all on one line with dead space below.
@@ -251,13 +250,10 @@ export const CV_MOBILE_LAYOUTS: Record<CvTabId, Map> = {
     location:   { col: [3, 2], row: [11, 2] },
   },
   work: {
-    identity:     { col: [1, 4], row: [1, 2] },
-    "work-meta":  { col: [1, 4], row: [3, 2] },
-    "project-01": { col: [1, 2], row: [5, 3] },
-    "project-02": { col: [3, 2], row: [5, 3] },
-    "project-03": { col: [1, 2], row: [8, 3] },
-    "project-04": { col: [3, 2], row: [8, 3] },
-    cv:           { col: [1, 4], row: [11, 2] },
+    identity:    { col: [1, 4], row: [1, 2] },
+    "work-meta": { col: [1, 2], row: [3, 2] },
+    cv:          { col: [3, 2], row: [3, 2] },
+    projects:    { col: [1, 4], row: [5, 8] },
   },
   stack: {
     identity:         { col: [1, 4], row: [1, 2] },

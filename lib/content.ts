@@ -387,6 +387,24 @@ export const PROJECTS: Project[] = [
     ],
     stack:  ["NEXT.JS 16", "MUI", "FRAMER MOTION"],
   },
+  {
+    num:      "06",
+    title:    "SYLYS\nGROUP",
+    headline: "An architecture firm's site, with a store for the homes it builds.",
+    body: [
+      "A bilingual site for an architecture and real estate firm in Beirut, in English and Arabic with true right-to-left. Fourteen projects, and a store for the apartments of Gherfine 455: buyers filter by type, bedrooms, area and price, open a home's floor plan, and ask about it on WhatsApp in one tap. Built as plain static pages, so it opens fast anywhere.",
+    ],
+    role:     "DESIGN & DEVELOPMENT",
+    year:     "2026",
+    url:      "https://sylysgroup.com",
+    images: [
+      "/images/work/sylys-01.webp",
+      "/images/work/sylys-02.webp",
+      "/images/work/sylys-03.webp",
+      "/images/work/sylys-04.webp",
+    ],
+    stack:  ["NEXT.JS 16", "MUI", "CLOUDFLARE"],
+  },
 ]
 
 // ── Stack ─────────────────────────────────────────────────────────────────────
