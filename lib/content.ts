@@ -392,7 +392,7 @@ export const PROJECTS: Project[] = [
     title:    "SYLYS\nGROUP",
     headline: "An architecture firm's site, with a store for the homes it builds.",
     body: [
-      "A bilingual site for an architecture and real estate firm in Beirut, in English and Arabic with true right-to-left. Fourteen projects, and a store for the apartments of Gherfine 455: buyers filter by type, bedrooms, area and price, open a home's floor plan, and ask about it on WhatsApp in one tap. Built as plain static pages, so it opens fast anywhere.",
+      "A bilingual site for an architecture and real estate firm in Beirut, in English and Arabic with true right-to-left. Fourteen projects, and a store for the apartments of Gherfine 455: buyers filter by type, bedrooms, area and price, open a home's floor plan, and ask about it on WhatsApp in one tap. Built as plain static pages, so it opens fast anywhere. Every page has its own title and description in both languages for Google, and the firm has a Google Business Profile so it shows up on Maps.",
     ],
     role:     "DESIGN & DEVELOPMENT",
     year:     "2026",
@@ -404,6 +404,24 @@ export const PROJECTS: Project[] = [
       "/images/work/sylys-04.webp",
     ],
     stack:  ["NEXT.JS 16", "MUI", "CLOUDFLARE"],
+  },
+  {
+    num:      "07",
+    title:    "BAYT\nBAYTOUTI",
+    headline: "A rental apartment's site that sells the stay and books on WhatsApp.",
+    body: [
+      "A site for a family apartment in Klayat, rented to guests. A drawn building takes you up to the 5th floor, a floor plan you can click shows every room in 3D with its photos, and the booking form sends the dates straight to WhatsApp. Guests also get a searchable manual for the stay, with the same room names as the plan. Set up for search in English, Arabic and French, so Google can read the rental's facts and answers directly.",
+    ],
+    role:     "DESIGN & DEVELOPMENT",
+    year:     "2026",
+    url:      "https://baytbaytouti.vercel.app",
+    images: [
+      "/images/work/baytbaytouti-01.webp",
+      "/images/work/baytbaytouti-02.webp",
+      "/images/work/baytbaytouti-03.webp",
+      "/images/work/baytbaytouti-04.webp",
+    ],
+    stack:  ["NEXT.JS 15", "THREE.JS", "GSAP"],
   },
 ]
 
