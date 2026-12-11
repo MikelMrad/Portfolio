@@ -615,13 +615,18 @@ export function Stage({ initialTab = "index", variant = "business" }: { initialT
       [mLeft, r.left], [mTop, r.top], [mW, r.width], [mH, r.height],
     ]
     // A language switch is a morph too: the card glides to its mirrored slot.
-    const isMorph = lastPlacement.current !== null &&
+    // Nothing morphs before the card has mounted. On a phone the first resolve
+    // swaps the desktop placement for the portrait one (and an Arabic visitor's
+    // first render flips rtl), and a spring started then is still running when
+    // the boot hands over: the card mounted in a desktop-sized box and grew
+    // into its own, a 0.34 layout shift on every phone load.
+    const isMorph = booted && lastPlacement.current !== null &&
       (lastPlacement.current !== identityAt || lastRtl.current !== rtl)
     lastPlacement.current = identityAt
     lastRtl.current = rtl
     if (isMorph && !reduced) running.current = pairs.map(([mv, v]) => animate(mv, v, MORPH_TRANSITION))
     else                     pairs.forEach(([mv, v]) => mv.set(v))
-  }, [geom, identityAt, reduced, cols, rtl, mLeft, mTop, mW, mH])
+  }, [geom, identityAt, reduced, cols, rtl, booted, mLeft, mTop, mW, mH])
 
   const render = (id: ModuleId): React.ReactNode => {
     if (id.startsWith("project-0")) {
