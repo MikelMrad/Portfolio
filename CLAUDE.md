@@ -83,7 +83,7 @@ Built on `main`. **Nothing is pushed until Mikel says so.**
   `html.js` and sets `html[data-intro="skip"]` unless the page loading is the
   landing with no hash and no `?project=`. So it plays on every full load or
   refresh of the landing, and never after a client-side navigation. `MonolineReveal`
-  plays the timeline, cues the hero at 1.4s (`components/intro/signal.ts`) and
+  plays the timeline, cues the hero at 1.7s (`components/intro/signal.ts`) and
   sets the skip attribute when it ends, which also fades the nav logo in.
 - **Hero.** The name is never animated: it is the LCP element and paints on
   the first frame under the curtains. The other lines are split with

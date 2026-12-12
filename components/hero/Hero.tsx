@@ -19,7 +19,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
  * The name is never animated in. It is the page's largest element, so it is
  * painted on the first frame (under the intro's curtains) and the intro never
  * counts against LCP. Everything else masks in line by line on the intro's
- * cue at 1.4s, or straight away when the intro is skipped.
+ * cue at 1.7s, or straight away when the intro is skipped.
  */
 export function Hero() {
   const t = useTranslations("hero")

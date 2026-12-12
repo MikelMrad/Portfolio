@@ -14,11 +14,14 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin)
 /** The hold after the seam waits for the fonts, but never longer than this. */
 const HOLD_CAP_MS = 1200
 
+/** When the crown splits: it holds whole for 0.3s after the seam is up (0.8s). */
+const CUT = 1.1
+
 /**
  * The landing's opening (docs/brief.md, Intro reveal): the Monoline draws, its
  * dot stretches into a lilac seam, the crown splits into two Ms, and two
  * panels slide apart like curtains with an M riding each inner edge. About
- * 1.8s, once per session, never on /pricing or /stack (components/intro/boot.ts).
+ * 2.1s, once per session, never on /pricing or /stack (components/intro/boot.ts).
  *
  * The hero is rendered underneath from the first paint; this only covers it.
  * Click or any key jumps to the end. Reduced motion: the static logo, then a
@@ -67,20 +70,21 @@ export function MonolineReveal() {
       // 2. The dot stretches up into the seam.
       .fromTo(".mm-seam", { scaleY: 0, svgOrigin: "60 70" }, { scaleY: 1, duration: 0.2, ease: "power3.out" }, 0.6)
       .to(".mm-dot", { autoAlpha: 0, duration: 0.05 }, 0.7)
-      // Hold until the fonts are in, capped.
-      .addPause(0.8, () => { ready().then(() => tl.resume()) })
+      // The crown holds whole for 0.3s, then waits for the fonts if they are still
+      // not in (capped). The two overlap: they do not add up.
+      .addPause(CUT, () => { ready().then(() => tl.resume()) })
       // 3. Swap the line for its two halves; each grows its own leg at x 60.
-      .set(".mm-line", { autoAlpha: 0 }, 0.8)
-      .set(".mm-half, .mm-edge", { autoAlpha: 1 }, 0.8)
-      .to(".mm-panel-left", { x: -10, duration: 0.3, ease: "power3.inOut" }, 0.8)
-      .to(".mm-panel-right", { x: 10, duration: 0.3, ease: "power3.inOut" }, 0.8)
-      .fromTo(".mm-leg", { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.3, ease: "power3.inOut" }, 0.8)
+      .set(".mm-line", { autoAlpha: 0 }, CUT)
+      .set(".mm-half, .mm-edge", { autoAlpha: 1 }, CUT)
+      .to(".mm-panel-left", { x: -10, duration: 0.3, ease: "power3.inOut" }, CUT)
+      .to(".mm-panel-right", { x: 10, duration: 0.3, ease: "power3.inOut" }, CUT)
+      .fromTo(".mm-leg", { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.3, ease: "power3.inOut" }, CUT)
       // 4. The Ms part and open onto the hero.
-      .to(".mm-panel-left", { xPercent: -100, duration: 0.7, ease: "expo.inOut" }, 1.1)
-      .to(".mm-panel-right", { xPercent: 100, duration: 0.7, ease: "expo.inOut" }, 1.1)
-      .to(".mm-seam", { autoAlpha: 0, duration: 0.15 }, 1.1)
+      .to(".mm-panel-left", { xPercent: -100, duration: 0.7, ease: "expo.inOut" }, CUT + 0.3)
+      .to(".mm-panel-right", { xPercent: 100, duration: 0.7, ease: "expo.inOut" }, CUT + 0.3)
+      .to(".mm-seam", { autoAlpha: 0, duration: 0.15 }, CUT + 0.3)
       // The hero copy starts entering while the curtains are still moving.
-      .call(cueHero, [], 1.4)
+      .call(cueHero, [], CUT + 0.6)
 
     const skip = () => tl.progress(1)
     window.addEventListener("pointerdown", skip, { once: true })

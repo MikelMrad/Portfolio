@@ -1,7 +1,7 @@
 /**
  * Two cues from the intro:
  *
- * - the hero cue, 1.4s in, while the curtains are still parting: the hero
+ * - the hero cue, 1.7s in, while the curtains are still parting: the hero
  *   copy starts entering;
  * - intro done, when the overlay is gone: heavy work that must not compete
  *   with the intro (the ribbon's 3D chunk) may start.

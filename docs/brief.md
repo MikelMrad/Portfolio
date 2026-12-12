@@ -13,7 +13,7 @@ This is the complete spec for rebuilding mikelmrad.dev from scratch as a dark, l
 **Locked decisions**
 
 - Logo: the Monoline MM (one unbroken line, lilac dot under the middle peak).
-- Intro: the Monoline split reveal, about 1.8s, on every full load of the landing (a visit or a refresh), never on other pages.
+- Intro: the Monoline split reveal, about 2.1s, on every full load of the landing (a visit or a refresh), never on other pages.
 - Pages: the landing (Hero, Work ribbon, Contact), `/pricing` and `/stack`. Every page ends with the same Contact section.
 - Nav: Work, Pricing, Stack, and a Start a project button.
 - Look: near-black ground, ivory type, one lilac accent, Funnel Display for headings with Funnel Sans body and Fragment Mono labels.
@@ -46,7 +46,7 @@ The landing is read top to bottom in one scroll. The visitor is a potential clie
 
 **Landing sequence**
 
-1. **Intro reveal** (overlay, about 1.8s). The Monoline draws, splits into two Ms, and the gap between them opens onto the hero. Plays on every full load of the landing, never elsewhere.
+1. **Intro reveal** (overlay, about 2.1s). The Monoline draws, splits into two Ms, and the gap between them opens onto the hero. Plays on every full load of the landing, never elsewhere.
 2. **Hero** (100vh). Name, role, one line, status, two CTAs.
 3. **Work ribbon** (pinned, scroll-driven). A twisted 3D ribbon of project screenshots. Each card opens a project overlay with the full write-up.
 4. **Contact** (100vh). When the last ribbon card passes, the ribbon unpins and contact rises into place.
@@ -209,16 +209,16 @@ MM drawn as one unbroken line with three points like a crown, and a lilac dot un
 
 ## Intro reveal
 
-The logo opens the site: the Monoline draws, its dot stretches into a seam, the crown splits into two Ms, and the Ms slide apart like curtains to show the hero. Total about 1.8s, once per session, tied to real loading.
+The logo opens the site: the Monoline draws, its dot stretches into a seam, the crown splits into two Ms, and the Ms slide apart like curtains to show the hero. Total about 2.1s, once per session, tied to real loading.
 
 | Beat | Time | What happens | Ease |
 | --- | --- | --- | --- |
 | 1. Line draws | 0.0 to 0.6s | DrawSVG on the full polyline, left to right. Dot scales 0 to 1 at 0.5s. | `power2.inOut` |
 | 2. Dot becomes seam | 0.6 to 0.8s | Dot stretches up into a 1px lilac line from y 70 to y 8 (scaleY from bottom). | `power3.out` |
-| Hold | until ready | Wait for fonts and the hero to be ready. Cap the wait at 1.2s, then continue regardless. | none |
-| 3. Split, legs drop | 0.8 to 1.1s | Swap the full line for the two halves (visually identical). Halves move apart 10px each. Each half's new leg at x 60 draws top to bottom. | `power3.inOut` |
-| 4. Ms part | 1.1 to 1.8s | Two full-height black panels slide out left and right. Each half M rides the inner edge of its panel. Inner edges carry a 1px lilac line. The hero is visible in the widening gap. | `expo.inOut` |
-| 5. Hero landed | 1.8s | Overlay removed from the DOM. Nav logo fades in (0.3s). Scroll unlocks. Hero text has already started entering at 1.4s. | `power2.out` |
+| Hold | 0.8 to 1.1s | The whole crown holds still for 0.3s (Dec 12). If the fonts are not in by then, wait for them too, capped at 1.2s, then continue regardless. | none |
+| 3. Split, legs drop | 1.1 to 1.4s | Swap the full line for the two halves (visually identical). Halves move apart 10px each. Each half's new leg at x 60 draws top to bottom. | `power3.inOut` |
+| 4. Ms part | 1.4 to 2.1s | Two full-height black panels slide out left and right. Each half M rides the inner edge of its panel. Inner edges carry a 1px lilac line. The hero is visible in the widening gap. | `expo.inOut` |
+| 5. Hero landed | 2.1s | Overlay removed from the DOM. Nav logo fades in (0.3s). Scroll unlocks. Hero text has already started entering at 1.7s. | `power2.out` |
 
 **Build rules**
 
@@ -305,7 +305,7 @@ Full viewport, mostly empty: the name large in Funnel Display, one line of posit
 | Primary CTA | Start a project (scrolls to Contact). Accent fill, `bg` text. |
 | Secondary CTA | View work (scrolls to Work). Text with a 1px `ink` underline. |
 
-**Motion:** the name is static from the first paint: it is the page's largest element, so animating it in would make the intro count against LCP (see Performance budget). The other lines mask in from 1.4s (stagger 0.06s). Scrolling out, the name drifts up 10% slower than the page (light parallax, desktop only).
+**Motion:** the name is static from the first paint: it is the page's largest element, so animating it in would make the intro count against LCP (see Performance budget). The other lines mask in from 1.7s (stagger 0.06s). Scrolling out, the name drifts up 10% slower than the page (light parallax, desktop only).
 
 ## Work ribbon
 
@@ -542,7 +542,7 @@ The build is done when every box below is ticked on the deployed preview URL, de
 
 **Acceptance checklist**
 
-- [ ] Intro plays once per session, about 1.8s, on the landing only, and never flashes on repeat visits or on `/pricing` and `/stack`.
+- [ ] Intro plays once per session, about 2.1s, on the landing only, and never flashes on repeat visits or on `/pricing` and `/stack`.
 - [ ] Intro can be skipped with a click or key, and degrades to a fade under reduced motion.
 - [ ] Snap works between Hero, Work and Contact on the landing and never inside the ribbon. `/pricing` and `/stack` scroll freely.
 - [ ] Every page ends with the Contact section, and the nav's Start a project reaches it from any page.
