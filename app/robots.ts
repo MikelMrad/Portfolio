@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next"
-import { CONTACT } from "@/lib/content"
+import { SITE } from "@/content/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: new URL("/sitemap.xml", CONTACT.site).toString(),
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   }
 }

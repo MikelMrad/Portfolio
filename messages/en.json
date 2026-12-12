@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Mikel Mrad | Front-End & Mobile Developer, Beirut",
+    "description": "Commerce, interfaces, and the details in between. I build fast, careful storefronts and web apps in Next.js, React Native and Shopify, from first sketch to launch.",
+    "pricingTitle": "Pricing | Mikel Mrad",
+    "pricingDescription": "Online stores from $600, websites from $900, apps quoted after a call, and yearly Care plans. One price, a clear scope, no surprises.",
+    "stackTitle": "Stack | Mikel Mrad",
+    "stackDescription": "Front-End Engineer & Mobile Lead at York Press, Beirut. Experience, stack and education.",
+    "jobTitle": "Front-End & Mobile Developer"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Mikel Mrad, home",
+    "work": "Work",
+    "pricing": "Pricing",
+    "stack": "Stack",
+    "start": "Start a project",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "langName": "EN",
+    "otherLang": "عربي",
+    "langAria": "Language: English. Switch to Arabic",
+    "themeAria": "Switch colour theme",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "hero": {
+    "label": "Front-end & mobile lead · Beirut, working worldwide",
+    "first": "Mikel",
+    "last": "Mrad",
+    "line": "Commerce, interfaces, and the details in between.",
+    "support": "I build fast, careful storefronts and web apps in Next.js, React Native and Shopify, from first sketch to launch.",
+    "status": "Open to freelance",
+    "start": "Start a project",
+    "work": "View work",
+    "scroll": "Scroll"
+  },
+  "work": {
+    "label": "Selected work",
+    "count": "{current} / {total}",
+    "view": "View",
+    "open": "Open {title}",
+    "close": "Close",
+    "visit": "Visit the site",
+    "role": "Role",
+    "images": "Images"
+  },
+  "contact": {
+    "label": "Contact",
+    "headline": "Have something to <em>build</em>?",
+    "support": "Freelance projects, storefronts and web apps. Replies within a day.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAria": "Copy the email address",
+    "whatsapp": "WhatsApp",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "cv": "CV (PDF)",
+    "rights": "© 2026 Mikel Mrad",
+    "location": "Beirut, Lebanon",
+    "localTime": "Local time",
+    "form": {
+      "title": "Send a message",
+      "name": "Your name",
+      "email": "Your email",
+      "message": "Your message",
+      "send": "Send message",
+      "sending": "Sending...",
+      "received": "Received.",
+      "reply": "I'll be in touch shortly.",
+      "error": "Something went wrong. Email me directly."
+    }
+  },
+  "stack": {
+    "label": "Stack",
+    "experience": "Experience",
+    "stack": "Stack",
+    "education": "Education",
+    "current": "Current role"
+  },
+  "notFound": {
+    "title": "This page doesn't exist.",
+    "back": "Back home"
+  }
+}

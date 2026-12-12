@@ -1,0 +1,85 @@
+{
+  "src": "/work/atlas.webp",
+  "width": 4096,
+  "height": 2560,
+  "tiles": {
+    "sylys-group:desktop": [
+      0,
+      0,
+      0.25,
+      0.25
+    ],
+    "sylys-group:mobile": [
+      0.25,
+      0,
+      0.25,
+      0.25
+    ],
+    "bayt-baytouti:desktop": [
+      0.5,
+      0,
+      0.25,
+      0.25
+    ],
+    "bayt-baytouti:mobile": [
+      0.75,
+      0,
+      0.25,
+      0.25
+    ],
+    "brand-atelier:desktop": [
+      0,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "brand-atelier:mobile": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "cynthia-nahra:desktop": [
+      0.5,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "cynthia-nahra:mobile": [
+      0.75,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "vinylized:desktop": [
+      0,
+      0.5,
+      0.25,
+      0.25
+    ],
+    "vinylized:mobile": [
+      0.25,
+      0.5,
+      0.25,
+      0.25
+    ],
+    "the-outlets:desktop": [
+      0.5,
+      0.5,
+      0.25,
+      0.25
+    ],
+    "the-outlets:mobile": [
+      0.75,
+      0.5,
+      0.25,
+      0.25
+    ],
+    "uncle-j-nutrition:desktop": [
+      0,
+      0.75,
+      0.25,
+      0.25
+    ]
+  }
+}

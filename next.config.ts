@@ -1,37 +1,36 @@
 import type { NextConfig } from "next"
+import createNextIntlPlugin from "next-intl/plugin"
 
-/** Anything served on the portfolio subdomain (see proxy.ts). */
-const PORTFOLIO = [{ type: "host" as const, value: "portfolio\\..*" }]
+const withNextIntl = createNextIntlPlugin()
+
+/** The old site's Arabic links carried ?lang=ar instead of a /ar prefix. */
+const AR = [{ type: "query" as const, key: "lang", value: "ar" }]
 
 const nextConfig: NextConfig = {
-  // Verified against Motion 12's layout/layoutId engine: build, scatter
-  // transition, identity morph and project expand all behave identically with
-  // this on. Matches the v3 portfolio's setup.
   reactCompiler: true,
 
-  // STACK became ABOUT on the business site (how I work, experience, stack,
-  // education); old links and search results land on the new tab. Not on the
-  // portfolio subdomain, where STACK is still a tab: redirects run before
-  // proxy.ts, so without the host condition this would break it.
+  // Redirects run before proxy.ts (the locale routing), so these see the raw
+  // URL. Pages are prerendered on Vercel, not `output: "export"`, which would
+  // drop all of this.
   async redirects() {
-    return [{
-      source: "/stack",
-      destination: "/about",
-      permanent: true,
-      missing: [...PORTFOLIO, { type: "query", key: "variant" }],
-    }]
-  },
+    return [
+      // portfolio.mikelmrad.dev is retired: every path lands on the home page.
+      { source: "/:path*", has: [{ type: "host", value: "portfolio.mikelmrad.dev" }], destination: "https://mikelmrad.dev/", permanent: true },
 
-  // The portfolio stays out of search so it never competes with mikelmrad.dev.
-  // Its pages also say noindex in a meta tag; the header covers everything
-  // else served on that host (the preview image, the PDF, the screenshots).
-  async headers() {
-    return [{
-      source: "/:path*",
-      has: PORTFOLIO,
-      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-    }]
+      // The old site's tabs: WORK and CONTACT are now sections of the landing,
+      // ABOUT (experience, stack, education) is the Stack page.
+      { source: "/work", has: AR, destination: "/ar#work", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/contact", has: AR, destination: "/ar#contact", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/about", has: AR, destination: "/ar/stack", permanent: true },
+      { source: "/about", destination: "/stack", permanent: true },
+      { source: "/", has: AR, destination: "/ar", permanent: true },
+
+      // The CV's old address, linked from the old site and probably from emails.
+      { source: "/docs/Mikel-Mrad-CV.pdf", destination: "/cv/mikel-mrad-cv.pdf", permanent: true },
+    ]
   },
 }
 
-export default nextConfig
+export default withNextIntl(nextConfig)
