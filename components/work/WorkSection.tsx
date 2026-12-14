@@ -1,13 +1,14 @@
 "use client"
 import dynamic from "next/dynamic"
-import { useId, useRef, useState, useSyncExternalStore } from "react"
-import { styled } from "@mui/material/styles"
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
+import { keyframes, styled } from "@mui/material/styles"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLocale, useTranslations } from "next-intl"
 import type { Locale } from "@/i18n/routing"
 import { projects as projectsFor } from "@/content/projects"
+import atlas from "@/content/atlas.json"
 import { isIntroDone, onIntroDone } from "@/components/intro/signal"
 import { DESKTOP, LAYOUT, TYPE, tone } from "@/theme/theme"
 import { ProjectOverlay } from "./ProjectOverlay"
@@ -47,12 +48,20 @@ export function WorkSection() {
   const { current: overlay } = useProjectParam()
 
   const [focus, setFocus] = useState(0)
+  const [ready, setReady] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
   const progress = useRef(0)
   const root = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const titleId = useId()
+
+  // Start the atlas (~470KB) when the intro ends, so it downloads beside the
+  // 3D chunk instead of after it. Network only: nothing is parsed or decoded,
+  // so the phone's load metrics are untouched.
+  useEffect(() => {
+    if (ribbon === "on" && introOver) prefetchAtlas()
+  }, [ribbon, introOver])
 
   useGSAP(() => {
     if (ribbon !== "on") return
@@ -82,7 +91,7 @@ export function WorkSection() {
 
   return (
     <Section id="work" ref={root} data-ribbon={ribbon === "pending" ? undefined : ribbon} aria-labelledby={titleId}>
-      <Stage ref={stage}>
+      <Stage ref={stage} data-ready={ready || undefined}>
         {ribbon === "on" && (
           <Head>
             <Title id={titleId}>{t("label")}</Title>
@@ -98,8 +107,10 @@ export function WorkSection() {
             onFocus={setFocus}
             onHover={onHover}
             onOpen={openProject}
+            onReady={() => setReady(true)}
           />
         )}
+        {ribbon === "on" && <Loader aria-hidden />}
       </Stage>
 
       {/* The real links: the whole section without the ribbon, a visually
@@ -117,6 +128,18 @@ export function WorkSection() {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0")
+
+// The same request TextureLoader makes (crossOrigin included), so its image
+// comes out of the browser's cache.
+let atlasRequested = false
+function prefetchAtlas() {
+  if (atlasRequested) return
+  atlasRequested = true
+  const img = new Image()
+  img.crossOrigin = "anonymous"
+  img.fetchPriority = "low"
+  img.src = atlas.src
+}
 
 // WebGL and motion allowed, at any width.
 const QUERIES = ["(prefers-reduced-motion: reduce)"] as const
@@ -157,6 +180,28 @@ const Stage = styled("div")({
   display: "none", position: "relative", height: "100vh", overflow: "hidden", background: tone("bg"),
   "@media (prefers-reduced-motion: no-preference)": { ".js &": { display: "block" } },
   '.js [data-ribbon="off"] &': { display: "none" },
+  // The canvas fades in once its screenshots are on the GPU.
+  "& canvas": { opacity: 0, transition: "opacity 600ms ease" },
+  "&[data-ready] canvas": { opacity: 1 },
+})
+
+const sweep = keyframes({
+  from: { transform: "translateX(-100%)" },
+  to: { transform: "translateX(100%)" },
+})
+
+// A hairline with a light running along it while the ribbon loads. Physical
+// translate only: the RTL cache leaves transforms alone, and either direction
+// reads as loading.
+const Loader = styled("div")({
+  position: "absolute", top: "50%", left: "50%", width: 120, height: 1, marginLeft: -60,
+  overflow: "hidden", background: tone("line"), pointerEvents: "none",
+  transition: "opacity 400ms ease",
+  "&::after": {
+    content: '""', position: "absolute", inset: 0, background: tone("inkSubtle"),
+    animation: `${sweep} 1.2s ease-in-out infinite`,
+  },
+  "[data-ready] > &": { opacity: 0 },
 })
 
 // On a plate: the spiral's cards sweep under this corner, and grey text over

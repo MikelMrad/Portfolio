@@ -24,6 +24,8 @@ type Props = {
   onFocus: (project: number) => void
   onHover: (hit: { slug: string; x: number; y: number } | null) => void
   onOpen: (slug: string) => void
+  /** The atlas is on the GPU: the canvas can fade in. */
+  onReady: () => void
 }
 
 export default function Ribbon(props: Props) {
@@ -42,13 +44,18 @@ export default function Ribbon(props: Props) {
   )
 }
 
-function Band({ cards, progress, mirror, onFocus, onHover, onOpen }: Props) {
+function Band({ cards, progress, mirror, onFocus, onHover, onOpen, onReady }: Props) {
   const texture = useLoader(TextureLoader, atlas.src)
   const gl = useThree((s) => s.gl)
   const [band] = useState(() => createBand(cards, mirror))
   const focused = useRef(-1)
 
-  useEffect(() => { band.setTexture(texture, gl.capabilities.getMaxAnisotropy()) }, [band, texture, gl])
+  useEffect(() => {
+    band.setTexture(texture, gl.capabilities.getMaxAnisotropy())
+    // Upload now rather than on the first frame, so the fade-in never hitches.
+    gl.initTexture(texture)
+    onReady()
+  }, [band, texture, gl, onReady])
   useEffect(() => () => band.dispose(), [band])
 
   useFrame((state, dt) => {
