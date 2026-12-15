@@ -47,7 +47,7 @@ const SOURCES: Source[] = [
   {
     slug: "sylys-group",
     url: "https://sylysgroup.com",
-    tags: ["Next.js 16", "MUI 9", "Emotion", "Cloudflare"],
+    tags: ["Next.js 16", "MUI 9", "Emotion", "Lenis", "Vitest", "Cloudflare"],
     ...shots("sylys-group", "Sylys Group", {
       desktop: "home page, the wordmark over a resort render",
       mobile: "three phone screens of the home, projects and services",
@@ -69,7 +69,7 @@ const SOURCES: Source[] = [
   {
     slug: "bayt-baytouti",
     url: "https://baytbaytouti.vercel.app",
-    tags: ["Next.js 15", "Tailwind 4", "Three.js", "GSAP"],
+    tags: ["Next.js 15", "Tailwind 4", "Three.js", "React Three Fiber", "GSAP", "Lenis"],
     ...shots("bayt-baytouti", "Bayt Baytouti", {
       desktop: "home page with the drawn facade",
       mobile: "three phone screens: the home, the front door on the way up, and the floor plan",
@@ -91,7 +91,7 @@ const SOURCES: Source[] = [
   {
     slug: "brand-atelier",
     url: "https://brandatelierdigital.com",
-    tags: ["Next.js 16", "MUI 9", "Emotion", "next-intl"],
+    tags: ["Next.js 16", "MUI 9", "Emotion", "next-intl", "EmailJS"],
     ...shots("brand-atelier", "Brand Atelier", {
       desktop: "home page with the hero video",
       mobile: "three phone screens: the hero, a portfolio case and the creator network",
@@ -112,7 +112,7 @@ const SOURCES: Source[] = [
   {
     slug: "cynthia-nahra",
     url: "https://www.cynthianahra.com",
-    tags: ["Next.js 16", "MUI", "Framer Motion"],
+    tags: ["Next.js 16", "MUI 9", "Framer Motion", "Lenis", "EmailJS"],
     ...shots("cynthia-nahra", "Cynthia Nahra", {
       desktop: "the Beirut Opera project page",
       mobile: "three phone screens: the home, a project page and its renders",
@@ -132,7 +132,7 @@ const SOURCES: Source[] = [
   {
     slug: "vinylized",
     url: "https://vinylizedlb.com",
-    tags: ["Next.js", "MUI", "Supabase", "Cloudflare"],
+    tags: ["Next.js 16", "MUI 9", "Supabase", "Cloudflare", "Lenis"],
     ...shots("vinylized", "Vinylized", {
       desktop: "home page with a printed Pink Floyd record",
       mobile: "three phone screens: the home, a laser-cut record and past works",

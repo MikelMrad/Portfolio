@@ -369,7 +369,7 @@ Seven projects, in this ribbon order: websites first, then stores, with Uncle J 
 
 ### 01 Sylys Group
 
-**Role:** Design & development. **Tags:** Next.js 16, MUI 9, Emotion, Cloudflare.
+**Role:** Design & development. **Tags:** Next.js 16, MUI 9, Emotion, Lenis, Vitest, Cloudflare.
 
 - Bilingual English / Arabic site for an architecture and real estate developer, rebuilt from an approved static mockup: 39 routes exported as 78 static pages on Cloudflare Workers, with RTL through a stylis-plugin-rtl Emotion cache.
 - A homes-for-sale store with eight filters held in the query string and unit-tested with Vitest, plus apartment pages with a lightbox and a WhatsApp enquiry prefilled per unit.
@@ -378,7 +378,7 @@ Seven projects, in this ribbon order: websites first, then stores, with Uncle J 
 
 ### 02 Bayt Baytouti
 
-**Role:** Design & development. **Tags:** Next.js 15, Tailwind 4, Three.js, GSAP.
+**Role:** Design & development. **Tags:** Next.js 15, Tailwind 4, Three.js, React Three Fiber, GSAP, Lenis.
 
 - Static marketing site and guest manual for a rental apartment: Next.js 15 App Router exported to plain files on Vercel, every string and room read from JSON the owner edits, and missing photos falling back to placeholder tiles.
 - An SVG floor plan generated from room data that lazy-loads a react-three-fiber 3D view on first hover, focus or tap, with extruded walls, furniture and a camera that flies into the clicked room.
@@ -387,7 +387,7 @@ Seven projects, in this ribbon order: websites first, then stores, with Uncle J 
 
 ### 03 Brand Atelier
 
-**Role:** Custom web platform. **Tags:** Next.js 16, MUI 9, Emotion, next-intl.
+**Role:** Custom web platform. **Tags:** Next.js 16, MUI 9, Emotion, next-intl, EmailJS.
 
 - Bilingual English / Arabic marketing site on the Next.js 16 App Router with true RTL that physically flips CSS via a stylis-plugin-rtl Emotion cache and a direction-aware theme.
 - GDPR-style consent-gated analytics across GA4, Meta Pixel and LinkedIn Insight Tag, plus SEO routes for sitemap, robots and metadata.
@@ -395,14 +395,14 @@ Seven projects, in this ribbon order: websites first, then stores, with Uncle J 
 
 ### 04 Cynthia Nahra
 
-**Role:** Design & development. **Tags:** Next.js 16, MUI, Framer Motion.
+**Role:** Design & development. **Tags:** Next.js 16, MUI 9, Framer Motion, Lenis, EmailJS.
 
 - A portfolio that puts an architect's work in front of studios.
 - A site for a junior architect in Beirut. Each project opens into its renders, drawings and concept, laid out so the work leads and the site stays out of the way. Smooth scrolling, a contact form that lands in her inbox, and a layout that holds up on a phone.
 
 ### 05 Vinylized
 
-**Role:** Solo developer. **Tags:** Next.js, MUI, Supabase, Cloudflare.
+**Role:** Solo developer. **Tags:** Next.js 16, MUI 9, Supabase, Cloudflare, Lenis.
 
 - Custom storefront where checkout hands off to WhatsApp: the order is composed client-side and delivered as a structured message, removing payment-gateway friction for a local market.
 - Supabase backs the catalogue and order records; Cloudflare fronts delivery and caching.
@@ -480,8 +480,10 @@ Intro line: *Beirut, Lebanon · 2024 to present. Multi-tenant exam-registration 
 | --- | --- |
 | Languages | TypeScript, JavaScript, Java, C++, HTML, CSS |
 | Frameworks & libraries | Next.js, React, React Native, Node.js, Express, Redux, GraphQL, Apollo Client, MUI, Emotion, Tailwind, Shopify Liquid |
-| Tools & platforms | Git, Docker, Figma, Postman, Shopify, Vercel, Zustand, next-intl, Meta Pixel, GA4, Photoshop |
-| Databases | MongoDB, Firebase |
+| Motion & 3D | GSAP, Three.js, React Three Fiber, Lenis, Framer Motion |
+| Tools & platforms | Git, Docker, Figma, Postman, Shopify, Vercel, Cloudflare, EmailJS, Zustand, next-intl, Meta Pixel, GA4, Photoshop |
+| Testing | Vitest, Playwright |
+| Databases | MongoDB, Firebase, Supabase |
 
 Render each group as a label plus items separated by thin dots, no logos or skill bars.
 

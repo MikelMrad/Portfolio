@@ -44,15 +44,17 @@ const en: Experience = {
   stack: [
     { label: "Languages", items: ["TypeScript", "JavaScript", "Java", "C++", "HTML", "CSS"] },
     { label: "Frameworks & libraries", items: ["Next.js", "React", "React Native", "Node.js", "Express", "Redux", "GraphQL", "Apollo Client", "MUI", "Emotion", "Tailwind", "Shopify Liquid"] },
-    { label: "Tools & platforms", items: ["Git", "Docker", "Figma", "Postman", "Shopify", "Vercel", "Zustand", "next-intl", "Meta Pixel", "GA4", "Photoshop"] },
-    { label: "Databases", items: ["MongoDB", "Firebase"] },
+    { label: "Motion & 3D", items: ["GSAP", "Three.js", "React Three Fiber", "Lenis", "Framer Motion"] },
+    { label: "Tools & platforms", items: ["Git", "Docker", "Figma", "Postman", "Shopify", "Vercel", "Cloudflare", "EmailJS", "Zustand", "next-intl", "Meta Pixel", "GA4", "Photoshop"] },
+    { label: "Testing", items: ["Vitest", "Playwright"] },
+    { label: "Databases", items: ["MongoDB", "Firebase", "Supabase"] },
   ],
   education: "Holy Spirit University of Kaslik (USEK), BSc Computer Science, 2021 to 2024.",
 }
 
 /** [TODO: Arabic] Only the labels exist so far; names and tech stay in Latin script. */
 const ar: DeepPartial<Experience> = {
-  stack: [{ label: "اللغات" }, { label: "أطر العمل والمكتبات" }, { label: "الأدوات والمنصات" }, { label: "قواعد البيانات" }],
+  stack: [{ label: "اللغات" }, { label: "أطر العمل والمكتبات" }, { label: "الحركة والأبعاد الثلاثية" }, { label: "الأدوات والمنصات" }, { label: "الاختبار" }, { label: "قواعد البيانات" }],
 }
 
 export const experience = (locale: Locale): Experience => (locale === "ar" ? localized(en, ar) : en)
