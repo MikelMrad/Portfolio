@@ -1,5 +1,5 @@
 "use client"
-import { Suspense, useEffect, useRef, useState, type RefObject } from "react"
+import { Suspense, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react"
 import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from "@react-three/fiber"
 import { TextureLoader, type PerspectiveCamera } from "three"
 import atlas from "@/content/atlas.json"
@@ -50,12 +50,15 @@ function Band({ cards, progress, mirror, onFocus, onHover, onOpen, onReady }: Pr
   const [band] = useState(() => createBand(cards, mirror))
   const focused = useRef(-1)
 
+  // An effect event: a new onReady must not rerun the upload below, which
+  // re-sends the whole 4096px atlas to the GPU (~100ms) every time it runs.
+  const ready = useEffectEvent(onReady)
   useEffect(() => {
     band.setTexture(texture, gl.capabilities.getMaxAnisotropy())
     // Upload now rather than on the first frame, so the fade-in never hitches.
     gl.initTexture(texture)
-    onReady()
-  }, [band, texture, gl, onReady])
+    ready()
+  }, [band, texture, gl])
   useEffect(() => () => band.dispose(), [band])
 
   useFrame((state, dt) => {
