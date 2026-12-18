@@ -1,4 +1,5 @@
 "use client"
+import { Decode } from "@/components/ui/Decode"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { styled } from "@mui/material/styles"
 import gsap from "gsap"
@@ -93,10 +94,10 @@ export function ContactSection() {
         </EmailRow>
 
         <Links data-reveal="block">
-          <LinkItem href={SITE.whatsapp} {...external}>{t("whatsapp")} <span dir="ltr">{SITE.phone}</span></LinkItem>
-          <LinkItem href={SITE.github} {...external}>{t("github")}</LinkItem>
-          <LinkItem href={SITE.linkedin} {...external}>{t("linkedin")}</LinkItem>
-          <LinkItem href={SITE.cv} target="_blank" rel="noopener">{t("cv")}</LinkItem>
+          <LinkItem href={SITE.whatsapp} {...external}><Decode>{t("whatsapp")}</Decode> <span dir="ltr">{SITE.phone}</span></LinkItem>
+          <LinkItem href={SITE.github} {...external}><Decode>{t("github")}</Decode></LinkItem>
+          <LinkItem href={SITE.linkedin} {...external}><Decode>{t("linkedin")}</Decode></LinkItem>
+          <LinkItem href={SITE.cv} target="_blank" rel="noopener"><Decode>{t("cv")}</Decode></LinkItem>
         </Links>
       </Body>
 

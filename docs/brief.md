@@ -166,6 +166,7 @@ No italics anywhere. Funnel has no italic, so a faked slant would look cheap. Fo
 **Motion principles**
 
 - Default ease `expo.inOut` for reveals, `power2.out` for hovers. Hovers 200 to 300ms.
+- **Buttons** (Dec 18): the main buttons (the hero's and the nav's Start a project, the menu sheet's, Send, Visit the site) use the **seam split** (`components/ui/seam.tsx`): on hover a hairline seam grows up the middle, the two halves part like the intro's curtains (`expo.inOut`, about 560ms), and the inverse button underneath shows, its label rising from the seam. Filled accent buttons open onto ink; outlined ones open onto the accent, with a lilac seam. Keyboard focus and a tap play it too. Mono text links (Work, Pricing, Stack, View work, WhatsApp, GitHub, LinkedIn, CV) **decode** on mouse hover (`components/ui/Decode.tsx`): the letters scramble and settle left to right in about 420ms. Arabic keeps the plain colour hover for text links, since its letters join. These are the only hovers longer than 300ms. Under reduced motion the halves fade and nothing scrambles.
 - Text enters by line with a short mask slide up (y 100% to 0, 0.8s, stagger 0.06s).
 - Nothing loops. Nothing moves without scroll or user input after the intro.
 - `prefers-reduced-motion: reduce` turns every animation into a 200ms opacity fade.

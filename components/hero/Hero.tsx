@@ -1,4 +1,6 @@
 "use client"
+import { Decode } from "@/components/ui/Decode"
+import { SeamLabel, seam } from "@/components/ui/seam"
 import { useRef, type MouseEvent } from "react"
 import { styled } from "@mui/material/styles"
 import gsap from "gsap"
@@ -84,8 +86,8 @@ export function Hero() {
           <Support data-hero-in="lines" dir="auto">{t("support")}</Support>
           <Status data-hero-in="block"><Dot aria-hidden />{t("status")}</Status>
           <Ctas data-hero-in="block">
-            <Primary href="#contact" onClick={glide("#contact")}>{t("start")}</Primary>
-            <Secondary href="#work" onClick={glide("#work")}>{t("work")}</Secondary>
+            <Primary href="#contact" onClick={glide("#contact")}><SeamLabel>{t("start")}</SeamLabel></Primary>
+            <Secondary href="#work" onClick={glide("#work")}><Decode>{t("work")}</Decode></Secondary>
           </Ctas>
         </Meta>
       </Row>
@@ -142,10 +144,8 @@ const Ctas = styled("div")({ display: "flex", alignItems: "center", gap: 28, fle
 
 const Primary = styled("a")({
   ...TYPE.label,
-  display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, paddingInline: 28,
-  background: tone("accent"), color: tone("onAccent"),
-  transition: `transform 250ms ${EASE.hoverCss}`,
-  "&:hover": { transform: "translateY(-2px)" },
+  display: "inline-flex", alignItems: "center", minHeight: 48, paddingInline: 28,
+  ...seam("fill"),
   "@media (max-width: 767px)": { flex: "1 1 100%" },
 })
 

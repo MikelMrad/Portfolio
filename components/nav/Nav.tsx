@@ -1,4 +1,6 @@
 "use client"
+import { Decode } from "@/components/ui/Decode"
+import { SeamLabel, seam } from "@/components/ui/seam"
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react"
 import { styled, useColorScheme } from "@mui/material/styles"
 import { useLocale, useTranslations } from "next-intl"
@@ -48,10 +50,10 @@ export function Nav() {
         </PageLink>
 
         <Links aria-label={t("label")}>
-          <HashLink hash="work">{t("work")}</HashLink>
-          <PageLink href="/pricing">{t("pricing")}</PageLink>
-          <PageLink href="/stack">{t("stack")}</PageLink>
-          <HashLink hash="contact" variant="cta">{t("start")}</HashLink>
+          <HashLink hash="work"><Decode>{t("work")}</Decode></HashLink>
+          <PageLink href="/pricing"><Decode>{t("pricing")}</Decode></PageLink>
+          <PageLink href="/stack"><Decode>{t("stack")}</Decode></PageLink>
+          <HashLink hash="contact" variant="cta"><SeamLabel>{t("start")}</SeamLabel></HashLink>
           <Sep aria-hidden />
           <LangToggle />
           <ThemeToggle />
@@ -77,7 +79,7 @@ export function Nav() {
             <PageLink href="/pricing" variant="big" onNavigate={close}>{t("pricing")}</PageLink>
             <PageLink href="/stack" variant="big" onNavigate={close}>{t("stack")}</PageLink>
           </SheetLinks>
-          <HashLink hash="contact" variant="sheetCta" onNavigate={close}>{t("start")}</HashLink>
+          <HashLink hash="contact" variant="sheetCta" onNavigate={close}><SeamLabel>{t("start")}</SeamLabel></HashLink>
           <SheetFoot>
             <LangToggle />
             <ThemeToggle />
@@ -200,8 +202,10 @@ const Item = styled(Link)({
 })
 
 const Cta = styled(Item)({
-  minHeight: 40, paddingInline: 18, border: `1px solid ${tone("ink")}`,
-  "&:hover": { color: tone("onAccent"), background: tone("accent"), borderColor: tone("accent") },
+  minHeight: 40, paddingInline: 18,
+  ...seam("outline"),
+  // Item's hover colour would paint the label the colour of its ground.
+  "&:hover": { color: tone("onAccent") },
 })
 
 const Sep = styled("span")({ width: 1, height: 14, background: tone("line") })
@@ -246,8 +250,8 @@ const Big = styled(Link)({
 
 const SheetCta = styled(Link)({
   ...TYPE.label,
-  minHeight: 48, display: "flex", alignItems: "center", justifyContent: "center",
-  background: tone("accent"), color: tone("onAccent"),
+  minHeight: 48, display: "flex", alignItems: "center",
+  ...seam("fill"),
 })
 
 const SheetFoot = styled("div")({

@@ -1,4 +1,5 @@
 "use client"
+import { SeamLabel, seam } from "@/components/ui/seam"
 import { useId, useState, type FormEvent } from "react"
 import { styled } from "@mui/material/styles"
 import { useTranslations } from "next-intl"
@@ -77,7 +78,7 @@ export function ContactForm() {
       {/* Honeypot: off screen and out of the tab order. */}
       <Trap aria-hidden="true" tabIndex={-1} autoComplete="off" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} />
       <Row>
-        <Send type="submit" disabled={busy}>{busy ? t("sending") : t("send")}</Send>
+        <Send type="submit" disabled={busy}><SeamLabel>{busy ? t("sending") : t("send")}</SeamLabel></Send>
         <Error aria-live="polite">{status === "error" ? t("error") : ""}</Error>
       </Row>
     </Form>
@@ -118,9 +119,8 @@ const Row = styled("div")({ display: "flex", flexWrap: "wrap", alignItems: "cent
 
 const Send = styled("button")({
   ...TYPE.label,
-  minHeight: 48, paddingInline: 28, border: `1px solid ${tone("ink")}`, color: tone("ink"),
-  transition: `color 250ms ${EASE.hoverCss}, background-color 250ms ${EASE.hoverCss}, border-color 250ms ${EASE.hoverCss}`,
-  "&:hover:not(:disabled)": { background: tone("accent"), borderColor: tone("accent"), color: tone("onAccent") },
+  display: "inline-flex", alignItems: "center", minHeight: 48, paddingInline: 28,
+  ...seam("outline"),
   "&:disabled": { opacity: 0.5, cursor: "progress" },
 })
 

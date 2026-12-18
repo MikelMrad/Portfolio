@@ -1,4 +1,5 @@
 "use client"
+import { SeamLabel, seam } from "@/components/ui/seam"
 import { Fragment, useEffect, useId, useRef } from "react"
 import Image from "next/image"
 import { styled } from "@mui/material/styles"
@@ -94,7 +95,7 @@ export function ProjectOverlay({ projects }: { projects: Project[] }) {
               ))}
             </Tags>
             {project.url && (
-              <Live href={project.url} target="_blank" rel="noopener noreferrer">{t("visit")} ↗</Live>
+              <Live href={project.url} target="_blank" rel="noopener noreferrer"><SeamLabel>{`${t("visit")} ↗`}</SeamLabel></Live>
             )}
           </Body>
 
@@ -154,10 +155,8 @@ const Points = styled("div")({
 const Tags = styled("p")({ ...TYPE.label, margin: 0, display: "flex", flexWrap: "wrap", gap: "4px 10px" })
 
 const Live = styled("a")({
-  ...TYPE.label, alignSelf: "flex-start", minHeight: 44, display: "inline-flex", alignItems: "center",
-  borderBottom: `1px solid ${tone("ink")}`,
-  transition: `color 250ms ${EASE.hoverCss}, border-color 250ms ${EASE.hoverCss}`,
-  "&:hover": { color: tone("accent"), borderColor: tone("accent") },
+  ...TYPE.label, alignSelf: "flex-start", minHeight: 48, paddingInline: 28, display: "inline-flex", alignItems: "center",
+  ...seam("outline"),
 })
 
 const Gallery = styled("section")({
