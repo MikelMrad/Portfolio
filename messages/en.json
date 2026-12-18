@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Mikel Mrad | Front-End & Mobile Developer, Beirut",
-    "description": "Commerce, interfaces, and the details in between. I build fast, careful storefronts and web apps in Next.js, React Native and Shopify, from first sketch to launch.",
-    "pricingTitle": "Pricing | Mikel Mrad",
+    "title": "Freelance Web & Shopify Developer in Beirut, Lebanon | Mikel Mrad",
+    "description": "Freelance developer in Beirut, Lebanon. Websites, Shopify stores and mobile apps in English and Arabic, built with Next.js, React Native and Shopify.",
+    "pricingTitle": "Website & Shopify Store Prices in Lebanon | Mikel Mrad",
     "pricingDescription": "Online stores from $600, websites from $900, apps quoted after a call, and yearly Care plans. One price, a clear scope, no surprises.",
     "stackTitle": "Stack | Mikel Mrad",
     "stackDescription": "Front-End Engineer & Mobile Lead at York Press, Beirut. Experience, stack and education.",
-    "jobTitle": "Front-End & Mobile Developer"
+    "jobTitle": "Freelance Web & Mobile Developer"
   },
   "nav": {
     "label": "Main",
@@ -26,7 +26,7 @@
     "light": "Light"
   },
   "hero": {
-    "label": "Front-end & mobile lead · Beirut, working worldwide",
+    "label": "Front-end & mobile lead · Freelance developer · Beirut · Working worldwide",
     "first": "Mikel",
     "last": "Mrad",
     "line": "Commerce, interfaces, and the details in between.",

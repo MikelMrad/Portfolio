@@ -41,6 +41,8 @@ export function personJsonLd(jobTitle: string) {
     url: SITE.url,
     email: `mailto:${SITE.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Beirut", addressCountry: "LB" },
+    areaServed: ["Lebanon", "Worldwide"],
+    knowsAbout: ["Web development", "Shopify development", "Mobile app development", "Next.js", "React Native", "Bilingual English and Arabic websites"],
     sameAs: [SITE.github, SITE.linkedin],
   }
   // Escaped so the JSON can never close its own <script> tag.

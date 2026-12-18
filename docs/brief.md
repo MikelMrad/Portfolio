@@ -297,7 +297,7 @@ Full viewport, mostly empty: the name large in Funnel Display, one line of posit
 
 | Element | Text |
 | --- | --- |
-| Label | FRONT-END & MOBILE LEAD · BEIRUT, WORKING WORLDWIDE |
+| Label | FRONT-END & MOBILE LEAD · FREELANCE DEVELOPER · BEIRUT · WORKING WORLDWIDE |
 | Name | Mikel / Mrad (two lines, second indented) |
 | Line | Commerce, interfaces, and the details in between. |
 | Support | I build fast, careful storefronts and web apps in Next.js, React Native and Shopify, from first sketch to launch. |
@@ -536,9 +536,9 @@ The build is done when every box below is ticked on the deployed preview URL, de
 
 **SEO**
 
-- Title: "Mikel Mrad | Front-End & Mobile Developer, Beirut". Description written from the hero line. `/pricing` and `/stack` get their own title and description.
+- Title: "Freelance Web & Shopify Developer in Beirut, Lebanon | Mikel Mrad", written for the searches clients use (freelance, web, Shopify, Beirut, Lebanon). The description names the services and both languages. `/pricing` is titled "Website & Shopify Store Prices in Lebanon | Mikel Mrad"; `/stack` gets its own title and description. `/ar` and `/ar/pricing` have Arabic titles and descriptions of their own.
 - Open Graph image: the Monoline on `bg` with the name in Funnel Display, 1200 × 630.
-- `Person` JSON-LD (name, jobTitle, address Beirut LB, email, sameAs GitHub and LinkedIn). `FAQPage` JSON-LD on `/pricing`.
+- `Person` JSON-LD (name, jobTitle "Freelance Web & Mobile Developer", address Beirut LB, areaServed, knowsAbout, email, sameAs GitHub and LinkedIn). `FAQPage` JSON-LD on `/pricing`.
 - `sitemap.ts` lists `/`, `/pricing`, `/stack` and their `/ar` versions. `robots.ts`, hreflang alternates for English (unprefixed) and `/ar`, canonical URLs, shareable `?project=` overlay URLs.
 - Redirects: the old `/work`, `/about` and `/contact` URLs (see Tech stack), and every portfolio.mikelmrad.dev path to mikelmrad.dev, all 301.
 
