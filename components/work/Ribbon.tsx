@@ -1,9 +1,9 @@
 "use client"
-import { Suspense, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react"
+import { Suspense, use, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react"
 import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from "@react-three/fiber"
 import { TextureLoader, type PerspectiveCamera } from "three"
-import atlas from "@/content/atlas.json"
 import { CAMERA_Z, createBand, type RibbonCard } from "./band"
+import { loadAtlas } from "./loading"
 
 export type { RibbonCard }
 
@@ -45,7 +45,8 @@ export default function Ribbon(props: Props) {
 }
 
 function Band({ cards, progress, mirror, onFocus, onHover, onOpen, onReady }: Props) {
-  const texture = useLoader(TextureLoader, atlas.src)
+  // The atlas comes through loading.ts, which counts its bytes for the loader.
+  const texture = useLoader(TextureLoader, use(loadAtlas()))
   const gl = useThree((s) => s.gl)
   const [band] = useState(() => createBand(cards, mirror))
   const focused = useRef(-1)

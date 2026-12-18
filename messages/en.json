@@ -44,7 +44,8 @@
     "close": "Close",
     "visit": "Visit the site",
     "role": "Role",
-    "images": "Images"
+    "images": "Images",
+    "loading": "Loading work"
   },
   "contact": {
     "label": "Contact",

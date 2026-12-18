@@ -1,18 +1,19 @@
 "use client"
 import dynamic from "next/dynamic"
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
-import { keyframes, styled } from "@mui/material/styles"
+import { styled } from "@mui/material/styles"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLocale, useTranslations } from "next-intl"
 import type { Locale } from "@/i18n/routing"
 import { projects as projectsFor } from "@/content/projects"
-import atlas from "@/content/atlas.json"
 import { isIntroDone, onIntroDone } from "@/components/intro/signal"
 import { DESKTOP, LAYOUT, TYPE, tone } from "@/theme/theme"
 import { ProjectOverlay } from "./ProjectOverlay"
 import { RibbonFallback } from "./RibbonFallback"
+import { SpiralLoader } from "./SpiralLoader"
+import { chunkLoaded, loadAtlas } from "./loading"
 import { openProject, useProjectParam } from "./projectParam"
 import type { RibbonCard } from "./Ribbon"
 
@@ -22,7 +23,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 // only once the intro is over, only where the ribbon will run, and on a phone
 // only once the visitor scrolls (parsing it on a slow phone during the load
 // would cost the page its speed score).
-const Ribbon = dynamic(() => import("./Ribbon"), { ssr: false })
+const Ribbon = dynamic(() => import("./Ribbon").then((m) => { chunkLoaded(); return m }), { ssr: false })
 
 /** How long the ribbon stays pinned, in viewport heights of scroll. */
 const PIN = "+=350%"
@@ -60,7 +61,7 @@ export function WorkSection() {
   // 3D chunk instead of after it. Network only: nothing is parsed or decoded,
   // so the phone's load metrics are untouched.
   useEffect(() => {
-    if (ribbon === "on" && introOver) prefetchAtlas()
+    if (ribbon === "on" && introOver) void loadAtlas()
   }, [ribbon, introOver])
 
   useGSAP(() => {
@@ -110,7 +111,7 @@ export function WorkSection() {
             onReady={() => setReady(true)}
           />
         )}
-        {ribbon === "on" && <Loader aria-hidden />}
+        {ribbon === "on" && <SpiralLoader cards={cards} progress={progress} mirror={locale === "ar"} live={onScreen} ready={ready} />}
       </Stage>
 
       {/* The real links: the whole section without the ribbon, a visually
@@ -128,18 +129,6 @@ export function WorkSection() {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0")
-
-// The same request TextureLoader makes (crossOrigin included), so its image
-// comes out of the browser's cache.
-let atlasRequested = false
-function prefetchAtlas() {
-  if (atlasRequested) return
-  atlasRequested = true
-  const img = new Image()
-  img.crossOrigin = "anonymous"
-  img.fetchPriority = "low"
-  img.src = atlas.src
-}
 
 // WebGL and motion allowed, at any width.
 const QUERIES = ["(prefers-reduced-motion: reduce)"] as const
@@ -183,25 +172,6 @@ const Stage = styled("div")({
   // The canvas fades in once its screenshots are on the GPU.
   "& canvas": { opacity: 0, transition: "opacity 600ms ease" },
   "&[data-ready] canvas": { opacity: 1 },
-})
-
-const sweep = keyframes({
-  from: { transform: "translateX(-100%)" },
-  to: { transform: "translateX(100%)" },
-})
-
-// A hairline with a light running along it while the ribbon loads. Physical
-// translate only: the RTL cache leaves transforms alone, and either direction
-// reads as loading.
-const Loader = styled("div")({
-  position: "absolute", top: "50%", left: "50%", width: 120, height: 1, marginLeft: -60,
-  overflow: "hidden", background: tone("line"), pointerEvents: "none",
-  transition: "opacity 400ms ease",
-  "&::after": {
-    content: '""', position: "absolute", inset: 0, background: tone("inkSubtle"),
-    animation: `${sweep} 1.2s ease-in-out infinite`,
-  },
-  "[data-ready] > &": { opacity: 0 },
 })
 
 // On a plate: the spiral's cards sweep under this corner, and grey text over

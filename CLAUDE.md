@@ -102,7 +102,13 @@ Built on `main`. **Nothing is pushed until Mikel says so.**
     its front (big cards in front, small round the back); scrolling turns it
     and lifts the next project into the front. The axis leans, cards dim with
     depth, and the camera sways with the pointer. Tune it with the constants
-    at the top of `band.ts` (RADIUS, PITCH, TILT, ROLL, FRONT, SWAY, CLIMB).
+    in `spiral.ts` (RADIUS, PITCH, TILT, ROLL, FRONT, FIT, CLIMB): it holds the
+    shape without three.js, shared by `band.ts` and the loader.
+  - While it loads, `SpiralLoader` draws the same cards as hairline outlines
+    from `spiral.ts` (turning with the scroll, a light passing over them) with
+    the real download progress in the front card; `loading.ts` streams the atlas to
+    count its bytes and hands the texture loader a blob URL. The canvas fades
+    in over the outlines, so the screenshots land on them.
   - `band.ts` holds the geometry, shader and per-frame winding outside React
     (the compiler forbids mutating hook values). The band is wound **on the
     CPU**, not in a vertex shader, so R3F's hit tests match what is drawn:

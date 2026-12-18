@@ -1,5 +1,7 @@
 import * as THREE from "three"
-import atlas from "@/content/atlas.json"
+import { FRONT, MAX, H, RADIUS, cameraZ, ease, focusAt, frontDistance, layoutTiles, wind, type RibbonCard } from "./spiral"
+
+export { CAMERA_Z, type RibbonCard } from "./spiral"
 
 /**
  * The ribbon's band, outside React: geometry, shader and the per-frame
@@ -20,44 +22,7 @@ import atlas from "@/content/atlas.json"
  * picture is the same, and the hit tests are exact.
  */
 
-export type RibbonCard = { key: string; slug: string; project: number }
-export type Tile = RibbonCard & { start: number; end: number; center: number; rect: number[] }
-
-const H = 1.6                // card height
-const TILE = H * 1.6         // a 16:10 card
-const GAP_IN = 0.08          // between a project's own cards
-const GAP_OUT = 0.32         // between projects
-const END = 0.8              // empty band before the first card and after the last
 const SEG_X = 600, SEG_Y = 8
-const MAX = 24               // size of the shader's card arrays
-
-export const RADIUS = 4.5
-const PITCH = H + 3.7        // climb per turn: a card's height plus clear air
-const RISE = PITCH / (2 * Math.PI)
-const TILT = 0  // radians: the path seen from below: the near turn rides high, the back of the spiral drops away underneath
-const ROLL = 0.1  // radians: the path leans, so the back of the spiral climbs to the right
-const SIN_T = Math.sin(TILT), COS_T = Math.cos(TILT)
-const SIN_R = Math.sin(ROLL), COS_R = Math.cos(ROLL)
-// The focused point (a = 0, y = 0) after the tilt and roll, which the winding
-// subtracts so that card lands at the centre of the view.
-const CENTRE_X = -(-RADIUS * SIN_T) * SIN_R
-const CENTRE_Y = (-RADIUS * SIN_T) * COS_R
-
-/** Camera distance in front of the focused card: close, so a front card is
- *  about a third of the width and the ones round the back far smaller. */
-const FRONT = 4.0
-/** Lift the card in focus above the centre of the view, leaving the lower
- *  part of the frame to the turn underneath. */
-const LIFT = 0.0
-/** Where the camera sits on a wide screen. It never moves while scrolling:
- *  the spiral turns, the view holds. */
-export const CAMERA_Z = RADIUS * COS_T + FRONT
-/** At most this share of the view's width for a front card. On a tall screen
- *  (a phone) the camera backs off until the card fits, so only the middle of
- *  the spiral is on screen and its sides run off the edges. */
-const FIT = 0.86
-/** -1: what comes next waits below, and scrolling lifts it into the front. */
-const CLIMB = -1
 
 const VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -116,16 +81,7 @@ void main() {
 
 /** `mirror`: the Arabic site, where the spiral winds the other way. */
 export function createBand(cards: RibbonCard[], mirror = false) {
-  // Lay the cards along the band.
-  const tiles: Tile[] = []
-  let s = END
-  cards.forEach((card, i) => {
-    if (i > 0) s += cards[i - 1].project === card.project ? GAP_IN : GAP_OUT
-    const rect = (atlas.tiles as Record<string, number[]>)[card.key]
-    if (rect && tiles.length < MAX) tiles.push({ ...card, start: s, end: s + TILE, center: s + TILE / 2, rect })
-    s += TILE
-  })
-  const length = s + END
+  const { tiles, length } = layoutTiles(cards)
 
   const geometry = new THREE.PlaneGeometry(length, H, SEG_X, SEG_Y)
   // Raycasting checks the bounding sphere first; the band moves every frame,
@@ -157,7 +113,10 @@ export function createBand(cards: RibbonCard[], mirror = false) {
     },
   })
 
-  let smooth = 0
+  // Starts where the scroll is, so a ribbon that loads mid-section lands on
+  // its loader's outlines instead of turning from the first card.
+  let smooth = -1
+  const P = [0, 0, 0]
 
   return {
     geometry,
@@ -173,47 +132,28 @@ export function createBand(cards: RibbonCard[], mirror = false) {
     /** Back the camera off on a narrow view so the front card fits its
      *  width, and keep the depth fade measured from that card. */
     fit(camera: THREE.PerspectiveCamera) {
-      const across = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect
-      const front = Math.max(FRONT, TILE / FIT / across)
-      camera.position.z = RADIUS * COS_T + front
+      const front = frontDistance(camera.aspect)
+      camera.position.z = cameraZ(front)
       material.uniforms.uNear.value = front
       material.uniforms.uFar.value = front + 2 * RADIUS
     },
 
     /** Advance one frame. Returns the index of the project in focus. */
     frame(progress: number, dt: number) {
-      // Lenis already smooths the scroll; this only takes the edge off jumps.
-      smooth += (progress - smooth) * (1 - Math.exp(-dt * 10))
-
-      // The point of the band facing the camera: the first card's centre at
-      // the top of the scroll, the last card's at the bottom.
-      const focusAt = THREE.MathUtils.lerp(tiles[0].center, tiles[tiles.length - 1].center, smooth)
-
+      smooth = smooth < 0 ? progress : ease(smooth, progress, dt)
+      const focus = focusAt(tiles, smooth)
       for (let i = 0; i < count; i++) {
-        // Angle round the spiral from the front, and the climb that goes
-        // with it.
-        // The spiral's path: angle round from the front, and the climb that
-        // goes with it.
-        const a = (baseU[i] * length - focusAt) / RADIUS
-        const y0 = CLIMB * RISE * a
-        const x0 = (mirror ? -1 : 1) * RADIUS * Math.sin(a)
-        const z0 = RADIUS * Math.cos(a)
-        // Tilt the path (about X) and lean it (about Z), then shift it so the
-        // card in focus sits at the centre. Only the path turns: each card
-        // keeps standing upright on it (baseY is added after), so the back of
-        // the spiral drops away below without the cards in front leaning back.
-        const y1 = y0 * COS_T - z0 * SIN_T
-        const z1 = y0 * SIN_T + z0 * COS_T
-        pos[i * 3] = x0 * COS_R - y1 * SIN_R - CENTRE_X
-        pos[i * 3 + 1] = x0 * SIN_R + y1 * COS_R - CENTRE_Y + LIFT + baseY[i]
-        pos[i * 3 + 2] = z1
+        wind(baseU[i] * length, baseY[i], focus, mirror, P)
+        pos[i * 3] = P[0]
+        pos[i * 3 + 1] = P[1]
+        pos[i * 3 + 2] = P[2]
       }
       geometry.attributes.position.needsUpdate = true
 
       // The card nearest the front fades to full colour over about 0.4s.
       let nearest = 0, best = Infinity
       tiles.forEach((t, i) => {
-        const d = Math.abs(t.center - focusAt)
+        const d = Math.abs(t.center - focus)
         if (d < best) { best = d; nearest = i }
       })
       const k = 1 - Math.exp(-dt / 0.13)
