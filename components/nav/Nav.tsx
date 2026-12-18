@@ -18,7 +18,6 @@ import { DESKTOP, EASE, LAYOUT, TYPE, tone } from "@/theme/theme"
  */
 export function Nav() {
   const t = useTranslations("nav")
-  const pathname = usePathname()
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 8, () => false)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
@@ -39,20 +38,19 @@ export function Nav() {
   }, [open])
 
   const close = () => setOpen(false)
-  const current = (path: string) => (pathname === path ? "page" : undefined)
 
   return (
     <>
       <Skip href="#main">{t("skip")}</Skip>
       <Bar data-scrolled={scrolled}>
-        <Home href="/" aria-label={t("home")}>
+        <PageLink href="/" variant="home" aria-label={t("home")}>
           <Monoline size={28} strokeWidth={5} />
-        </Home>
+        </PageLink>
 
         <Links aria-label={t("label")}>
           <HashLink hash="work">{t("work")}</HashLink>
-          <Item href="/pricing" aria-current={current("/pricing")}>{t("pricing")}</Item>
-          <Item href="/stack" aria-current={current("/stack")}>{t("stack")}</Item>
+          <PageLink href="/pricing">{t("pricing")}</PageLink>
+          <PageLink href="/stack">{t("stack")}</PageLink>
           <HashLink hash="contact" variant="cta">{t("start")}</HashLink>
           <Sep aria-hidden />
           <LangToggle />
@@ -67,17 +65,17 @@ export function Nav() {
       {open && (
         <Sheet id="mm-menu" role="dialog" aria-modal="true" aria-label={t("label")}>
           <SheetTop>
-            <Home href="/" aria-label={t("home")} onClick={close}>
+            <PageLink href="/" variant="home" aria-label={t("home")} onNavigate={close}>
               <Monoline size={28} strokeWidth={5} />
-            </Home>
+            </PageLink>
             <MenuButton ref={closeRef} type="button" onClick={close} style={{ display: "inline-flex" }}>
               {t("close")}
             </MenuButton>
           </SheetTop>
           <SheetLinks aria-label={t("label")}>
             <HashLink hash="work" variant="big" onNavigate={close}>{t("work")}</HashLink>
-            <Big href="/pricing" aria-current={current("/pricing")} onClick={close}>{t("pricing")}</Big>
-            <Big href="/stack" aria-current={current("/stack")} onClick={close}>{t("stack")}</Big>
+            <PageLink href="/pricing" variant="big" onNavigate={close}>{t("pricing")}</PageLink>
+            <PageLink href="/stack" variant="big" onNavigate={close}>{t("stack")}</PageLink>
           </SheetLinks>
           <HashLink hash="contact" variant="sheetCta" onNavigate={close}>{t("start")}</HashLink>
           <SheetFoot>
@@ -93,6 +91,24 @@ export function Nav() {
 function subscribeScroll(cb: () => void) {
   window.addEventListener("scroll", cb, { passive: true })
   return () => window.removeEventListener("scroll", cb)
+}
+
+/** A link to a page: from another page it navigates (and lands at the top);
+ *  on that page already it glides back to the top instead of doing nothing. */
+function PageLink({
+  href, children, variant = "item", onNavigate, ...rest
+}: { href: "/" | "/pricing" | "/stack"; children: ReactNode; variant?: "home" | "item" | "big"; onNavigate?: () => void; "aria-label"?: string }) {
+  const pathname = usePathname()
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    onNavigate?.()
+    if (pathname !== href || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    // Next frame: the menu sheet has closed by then and released the scroll.
+    requestAnimationFrame(() => scrollToTarget(0))
+    if (location.hash) history.replaceState(null, "", `${location.pathname}${location.search}`)
+  }
+  const As = { home: Home, item: Item, big: Big }[variant]
+  return <As href={href} aria-current={pathname === href && href !== "/" ? "page" : undefined} onClick={onClick} {...rest}>{children}</As>
 }
 
 /** A link to a landing section: glides when already on the landing. */

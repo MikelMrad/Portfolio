@@ -11,7 +11,11 @@
  *   curtains would open on the middle of the page, and so does a shared
  *   project link (?project=<slug>), which should open straight onto that
  *   project.
+ * - When the intro plays, the browser is told not to restore the old scroll
+ *   position (a refresh halfway down would open the curtains mid-page), so
+ *   the landing starts at the top. ScrollTrigger keeps it that way on the
+ *   landing after load.
  *
  * Kept as a string because it is inlined as-is; it must stay tiny.
  */
-export const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");var p=location.pathname.replace(/\\/+$/,"");if(location.hash||/[?&]project=/.test(location.search)||(p!==""&&p!=="/ar"))d.setAttribute("data-intro","skip")})()`
+export const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");var p=location.pathname.replace(/\\/+$/,"");if(location.hash||/[?&]project=/.test(location.search)||(p!==""&&p!=="/ar"))d.setAttribute("data-intro","skip");else history.scrollRestoration="manual"})()`
