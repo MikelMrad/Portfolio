@@ -4,7 +4,7 @@ Dec 12, 2026 · @Mikel
 
 ## How to use this brief
 
-This is the complete spec for rebuilding mikelmrad.dev from scratch as a dark, luxury-minimal site: one landing page plus a Pricing page and a Stack page. It replaces the current bento site, and portfolio.mikelmrad.dev is retired. Hand it to Claude Code as the source of truth: every decision below is locked unless marked **\[OPEN\]**.
+This is the complete spec for rebuilding mikelmrad.dev from scratch as a dark, luxury-minimal site: one landing page, a page per project, a Pricing page and a Stack page. It replaces the current bento site, and portfolio.mikelmrad.dev is retired. Hand it to Claude Code as the source of truth: every decision below is locked unless marked **\[OPEN\]**.
 
 **Where it is built:** on `main` in the existing portfolio repo, replacing the current site. Nothing is pushed until Mikel says so, so the current site stays live until then.
 
@@ -14,7 +14,7 @@ This is the complete spec for rebuilding mikelmrad.dev from scratch as a dark, l
 
 - Logo: the Monoline MM (one unbroken line, lilac dot under the middle peak).
 - Intro: the Monoline split reveal, about 2.1s, on every full load of the landing (a visit or a refresh), never on other pages.
-- Pages: the landing (Hero, Work ribbon, Contact), `/pricing` and `/stack`. Every page ends with the same Contact section.
+- Pages: the landing (Hero, Work ribbon, Services, Contact), a page per project (`/work/<slug>`), `/pricing` and `/stack`. Every page ends with the same Contact section.
 - Nav: Work, Pricing, Stack, and a Start a project button.
 - Look: near-black ground, ivory type, one lilac accent, Funnel Display for headings with Funnel Sans body and Fragment Mono labels.
 - The current bento site on mikelmrad.dev is replaced. Keep its content, the Arabic toggle and the light/dark toggle.
@@ -29,7 +29,7 @@ This is the complete spec for rebuilding mikelmrad.dev from scratch as a dark, l
 - [x] Ribbon order with Cynthia Nahra added: confirmed (see Project content).
 - [ ] **\[OPEN\]** GitHub and LinkedIn profile URLs, and the Uncle J store URL.
 - [ ] **\[OPEN\]** CV PDF: confirm the current file is up to date.
-- [ ] **\[OPEN\]** Arabic copy for every string (the build ships EN first, AR keys stubbed). The pricing, how I work and FAQ copy is already translated in `lib/content-ar.ts`.
+- [ ] **\[OPEN\]** Mikel to review the Arabic. Every string is now written (Dec 23), drafted from the English in the tone of the pricing copy.
 
 ## Concept and page structure
 
@@ -39,7 +39,8 @@ The landing is read top to bottom in one scroll. The visitor is a potential clie
 
 | Route | Contents |
 | --- | --- |
-| `/` | Intro reveal, Hero, Work ribbon, Contact |
+| `/` | Intro reveal, Hero, Work ribbon, Services, Contact |
+| `/work/<slug>` | One project: what it is, images, how it is built, the next project, Contact |
 | `/pricing` | Services and prices, what every build includes, Care plans, how I work, FAQ, Contact |
 | `/stack` | Experience timeline, stack, education, Contact |
 | `/ar`, `/ar/pricing`, `/ar/stack` | The same pages in Arabic, mirrored |
@@ -49,6 +50,7 @@ The landing is read top to bottom in one scroll. The visitor is a potential clie
 1. **Intro reveal** (overlay, about 2.1s). The Monoline draws, splits into two Ms, and the gap between them opens onto the hero. Plays on every full load of the landing, never elsewhere.
 2. **Hero** (100vh). Name, role, one line, status, two CTAs.
 3. **Work ribbon** (pinned, scroll-driven). A twisted 3D ribbon of project screenshots. Each card opens a project overlay with the full write-up.
+   Then **Services** (Dec 23): the three services, their prices and what is included, in the words of `/pricing`. A row goes to the form with that service picked.
 4. **Contact** (100vh). When the last ribbon card passes, the ribbon unpins and contact rises into place.
 
 **Nav**
@@ -62,7 +64,7 @@ The landing is read top to bottom in one scroll. The visitor is a potential clie
 **Scroll rules**
 
 - Smooth scroll with Lenis, driven through GSAP ScrollTrigger, on every page.
-- Landing: snap between section starts only: Hero, Work start, Contact.
+- Landing: snap between section starts only: Hero, Work start, Services, Contact.
 - The Work ribbon is a free-scroll zone. No snapping inside it, because continuous scroll drives the ribbon twist. It snaps only on entry and exit.
 - `/pricing` and `/stack` scroll freely, with no snap.
 - Snap must never trap the user: if a section is taller than the viewport, snap to its top and let it scroll freely.
@@ -136,7 +138,7 @@ Near-black ground, ivory type, hairline rules, and one lilac accent used at most
 | --- | --- | --- |
 | `bg` | #0B0B0B | Page ground |
 | `surface` | #131313 | Cards, overlay panels |
-| `line` | #1E1E1E | Hairline rules, borders |
+| `line` | #272727 | Hairline rules, borders |
 | `ink` | #ECE7DF | Primary text, logo line |
 | `inkMuted` | #B9B3AA | Body copy |
 | `inkSubtle` | #8F8A82 | Labels, meta, captions |
@@ -152,7 +154,8 @@ Near-black ground, ivory type, hairline rules, and one lilac accent used at most
 | H2 | Funnel Display 400, tracking -0.03em | 56 / 36 px | Section titles, project titles |
 | Lead | Funnel Display 300 | 30 / 22 px, line-height 1.2 | Hero line, overlay intros |
 | Body | Funnel Sans 400 | 16 / 15 px, line-height 1.6 | Max 64ch per line |
-| Label | Fragment Mono 400, uppercase, tracking 0.1em | 10 to 11 px | Nav, section labels, meta, tags, buttons |
+| Page title | Funnel Display 400, tracking -0.045em | 120 / 56 px | The h1 of /pricing and /stack |
+| Label | Fragment Mono 400, uppercase, tracking 0.1em | 12 px | Nav, section labels, meta, tags, buttons |
 | Arabic | IBM Plex Sans Arabic 300 / 500 | Match Funnel Sans sizes | The name stays Latin |
 
 No italics anywhere. Funnel has no italic, so a faked slant would look cheap. For emphasis use the accent colour (for example "build" in the Contact headline) or a weight change.
@@ -168,6 +171,7 @@ No italics anywhere. Funnel has no italic, so a faked slant would look cheap. Fo
 - Default ease `expo.inOut` for reveals, `power2.out` for hovers. Hovers 200 to 300ms.
 - **Buttons** (Dec 18): the main buttons (the hero's and the nav's Start a project, the menu sheet's, Send, Visit the site) use the **seam split** (`components/ui/seam.tsx`): on hover a hairline seam grows up the middle, the two halves part like the intro's curtains (`expo.inOut`, about 560ms), and the inverse button underneath shows, its label rising from the seam. Filled accent buttons open onto ink; outlined ones open onto the accent, with a lilac seam. Keyboard focus and a tap play it too. Mono text links (Work, Pricing, Stack, View work, WhatsApp, GitHub, LinkedIn, CV) **decode** on mouse hover (`components/ui/Decode.tsx`): the letters scramble and settle left to right in about 420ms. Arabic keeps the plain colour hover for text links, since its letters join. These are the only hovers longer than 300ms. Under reduced motion the halves fade and nothing scrambles.
 - Text enters by line with a short mask slide up (y 100% to 0, 0.8s, stagger 0.06s).
+- The theme toggle opens the new theme from the middle of the screen, like the curtains (View Transitions; a plain switch where unsupported).
 - Nothing loops. Nothing moves without scroll or user input after the intro.
 - `prefers-reduced-motion: reduce` turns every animation into a 200ms opacity fade.
 
@@ -306,7 +310,7 @@ Full viewport, mostly empty: the name large in Funnel Display, one line of posit
 | Primary CTA | Start a project (scrolls to Contact). Accent fill, `bg` text. |
 | Secondary CTA | View work (scrolls to Work). Text with a 1px `ink` underline. |
 
-**Motion:** the name is static from the first paint: it is the page's largest element, so animating it in would make the intro count against LCP (see Performance budget). The other lines mask in from 1.7s (stagger 0.06s). Scrolling out, the name drifts up 10% slower than the page (light parallax, desktop only).
+**Motion:** the name is static from the first paint: it is the page's largest element, so animating it in would make the intro count against LCP (see Performance budget). The other lines mask in from 1.7s (stagger 0.06s). Under a mouse the letters near the pointer gain weight (Funnel Display is variable, 400 to 760) and settle back when it leaves. Scrolling out, the name drifts up 10% slower than the page (light parallax, desktop only).
 
 ## Work ribbon
 
@@ -319,14 +323,16 @@ The ribbon is the index and the showpiece; the project overlay is where the work
 - The counter sits on a small `bg` plate with a hairline, since cards sweep under that corner.
 - Cards are tiles of one texture atlas laid along the band, 16:10 each, 0.08 apart within a project and 0.32 between projects. The space between cards is empty: they read as separate panels.
 - Every card shows its screenshot the right way round from either side (seen from behind, it is read back to front), and every card is clickable.
-- The band is wound on the CPU each frame, not in a vertex shader, so hover and click hit exactly what is drawn. Arabic mirrors the spiral.
+- The band is wound on the CPU each frame, not in a vertex shader, so hover and click hit exactly what is drawn. Arabic is the exact mirror image of the spiral, lean included.
 
 **Scroll behaviour**
 
 - The section pins for about 350vh of scroll. Scroll progress (0 to 1) turns the spiral and climbs it: the next project rises from below into the front.
 - No snapping inside. Snap only on entering and leaving.
 - When progress reaches 1, the section unpins and Contact scrolls in.
-- A label at the top-left counts the current project, for example `03 / 07 · BRAND ATELIER`, updated from progress.
+- A label at the top-left counts the current project, for example `03 / 07`, updated from progress.
+- **Caption** (Dec 23): a plate at the bottom end names the project in front (title, category, year) with a View project button, so nobody has to guess the cards open.
+- **Index** (Dec 23): a bar along the bottom lists all seven projects. Each one's line fills with its stretch of the scroll, and a click glides to it. Below 1200px it shows numbers only.
 
 **Phones** (Dec 12: the ribbon runs on phones too, replacing the list there)
 
@@ -344,8 +350,8 @@ The ribbon is the index and the showpiece; the project overlay is where the work
 **Project overlay**
 
 - A full-screen `surface` panel slides up (0.6s, `expo.inOut`); the ribbon pauses; Lenis stops.
-- Content: label (category and year), Funnel Display title, role line, the write-up paragraphs, tags, live link, then the project's images in a vertical stack.
-- Close: "Close" label top right, Esc, or browser back (the overlay pushes `?project=<slug>`, so links are shareable).
+- Content: label (category and year), Funnel Display title, role line, the write-up paragraphs, tags, live link, then the project's images (the first full width, then in pairs), then the next project and a Start a project button. Moving to the next project replaces the URL, so Close and back always leave the overlay.
+- Close: "Close" label top right, Esc, or browser back (the overlay pushes `/work/<slug>`, the address of the project's own page, so a shared link or a refresh opens that page; old `?project=<slug>` links redirect to it).
 - Focus is trapped inside while open and returns to the card trigger on close.
 
 **Fallbacks** (`RibbonFallback.tsx`, plain DOM, same data)
@@ -451,7 +457,7 @@ Prices up front, so a lead sent this link can decide before the call. Same visua
 | FAQ | `FAQ` | The six questions as an accordion, one open at a time, `aria-expanded` |
 | Contact | shared | The same Contact section as the landing |
 
-**Layout (desktop):** H2 and a one-line intro, then the three services as rows on a hairline grid (title, line, price in Funnel Display, note as a label), then the inclusions as one labelled list, then Care and Care+ side by side, then how I work as four numbered steps, then the FAQ. Mobile stacks everything in one column.
+**Layout (desktop, Dec 23):** every block of `/pricing` and `/stack` sits on one grid (`components/ui/Split.tsx`): heading in columns 1 to 4, content in 5 to 12. Each service row ends in a Start a project link that opens the contact form with that project type picked. In order: a page title and a one-line intro, then the three services as rows on a hairline grid (title, line, price in Funnel Display, note as a label), then the inclusions as one labelled list, then Care and Care+ side by side, then how I work as four numbered steps, then the FAQ. Mobile stacks everything in one column.
 
 **Rules**
 
@@ -460,7 +466,7 @@ Prices up front, so a lead sent this link can decide before the call. Same visua
 
 ## Stack page (`/stack`)
 
-The page holds one section, two columns on desktop: experience on the left (7 columns), stack on the right (5 columns), then the Contact section. It scrolls freely. The lead role is the strongest credibility signal on the page, so it opens expanded.
+Experience first, then stack, then education, all on the same grid as `/pricing` (Dec 23), then the Contact section. It scrolls freely. The lead role is the strongest credibility signal on the page, so it opens expanded.
 
 **Experience: York Press**
 
@@ -473,7 +479,7 @@ Intro line: *Beirut, Lebanon · 2024 to present. Multi-tenant exam-registration 
 | Nov 2024 to May 2025 | Front-End Developer | Part-time | Delivered frontend features for the exam registration platform. Built reusable React components, refined group-aware exam selection logic, and contributed to dashboard and core user-flow improvements. Earned a transition to full-time. | React, TypeScript, MUI |
 | Jul 2024 to Oct 2024 | Web Development Intern | Internship | First role on the engineering team. Contributed production frontend features in React and Next.js, built and styled UI components, and resolved bugs across the registration experience. | React, Next.js |
 
-**Behaviour:** a vertical hairline timeline with an accent dot on the current role. The newest role is open; older roles show dates and title only and expand on click (accordion, one open at a time, `aria-expanded`).
+**Behaviour:** rows on hairlines, dates left and role right, with an accent dot on the current role. The newest role is open; older roles show dates and title only and expand on click (accordion, one open at a time, `aria-expanded`).
 
 **Stack**
 
@@ -486,7 +492,7 @@ Intro line: *Beirut, Lebanon · 2024 to present. Multi-tenant exam-registration 
 | Testing | Vitest, Playwright |
 | Databases | MongoDB, Firebase, Supabase |
 
-Render each group as a label plus items separated by thin dots, no logos or skill bars.
+Render each group as a label plus its items, spaced apart, no logos or skill bars.
 
 **Education** (one line under the stack): Holy Spirit University of Kaslik (USEK), BSc Computer Science, 2021 to 2024.
 
@@ -494,7 +500,7 @@ Render each group as a label plus items separated by thin dots, no logos or skil
 
 Every page ends on one big, calm invitation, a contact form, and direct ways to reach Mikel: the same section closes the landing, `/pricing` and `/stack`. The form (added Dec 12) sends through EmailJS with the old site's service, template and variables (`name`, `email`, `message`, `title`), keys in `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `_TEMPLATE_ID` and `_PUBLIC_KEY`; the SDK loads only on submit.
 
-**Layout:** the Monoline (120px) centered at the top of the section, a display-size line under it, then a row of contact links, then a footer rule.
+**Layout** (Dec 23): on a desktop everything fits one screen: the Monoline (120px), the display-size line and the contact links on one side, the form on the other, then a footer rule. On a phone: line, form, links. The form starts with an optional project type (online store, website, app, something else), sent as the first line of `message` so the EmailJS template needs no change.
 
 | Element | Text | Action |
 | --- | --- | --- |
@@ -540,14 +546,14 @@ The build is done when every box below is ticked on the deployed preview URL, de
 - Title: "Freelance Web & Shopify Developer in Beirut, Lebanon | Mikel Mrad", written for the searches clients use (freelance, web, Shopify, Beirut, Lebanon). The description names the services and both languages. `/pricing` is titled "Website & Shopify Store Prices in Lebanon | Mikel Mrad"; `/stack` gets its own title and description. `/ar` and `/ar/pricing` have Arabic titles and descriptions of their own.
 - Open Graph image: the Monoline on `bg` with the name in Funnel Display, 1200 × 630.
 - `Person` JSON-LD (name, jobTitle "Freelance Web & Mobile Developer", address Beirut LB, areaServed, knowsAbout, email, sameAs GitHub and LinkedIn). `FAQPage` JSON-LD on `/pricing`.
-- `sitemap.ts` lists `/`, `/pricing`, `/stack` and their `/ar` versions. `robots.ts`, hreflang alternates for English (unprefixed) and `/ar`, canonical URLs, shareable `?project=` overlay URLs.
+- `sitemap.ts` lists `/`, `/pricing`, `/stack` and their `/ar` versions. `robots.ts`, hreflang alternates for English (unprefixed) and `/ar`, canonical URLs, shareable `/work/<slug>` overlay URLs.
 - Redirects: the old `/work`, `/about` and `/contact` URLs (see Tech stack), and every portfolio.mikelmrad.dev path to mikelmrad.dev, all 301.
 
 **Acceptance checklist**
 
 - [ ] Intro plays once per session, about 2.1s, on the landing only, and never flashes on repeat visits or on `/pricing` and `/stack`.
 - [ ] Intro can be skipped with a click or key, and degrades to a fade under reduced motion.
-- [ ] Snap works between Hero, Work and Contact on the landing and never inside the ribbon. `/pricing` and `/stack` scroll freely.
+- [ ] Snap works between Hero, Work, Services and Contact on the landing and never inside the ribbon. `/pricing` and `/stack` scroll freely.
 - [ ] Every page ends with the Contact section, and the nav's Start a project reaches it from any page.
 - [ ] The old URLs and every portfolio.mikelmrad.dev path redirect with a 301.
 - [ ] Ribbon runs at 60fps on a mid-range laptop. The fallback list shows on mobile and without WebGL.
@@ -556,3 +562,13 @@ The build is done when every box below is ticked on the deployed preview URL, de
 - [ ] Light and dark themes both pass contrast.
 - [ ] Lighthouse targets met on the deployed preview.
 - [ ] Final summary lists every `[TODO]` left in the build.
+
+## Second pass (Dec 23)
+
+- **Project pages.** `/work/<slug>` and the overlay share one component (`components/work/CaseStudy.tsx`): a client-language intro first, then the images, then Mikel's own notes as written under "How it's built".
+- **Hero line** is now "I build online stores, websites and apps, from first sketch to launch." The old line, "Commerce, interfaces, and the details in between.", opens the support text.
+- **Page changes open from the seam**, like the intro, through view transitions. The next project's thumbnail grows into its first image. Browsers without them, and reduced motion, just navigate.
+- **The hero name parts** left and right as it scrolls away, on desktop.
+- **Send on WhatsApp** sits beside Send and carries over whatever is typed in the form.
+- **Link previews** for projects are their desktop shots (`scripts/make-og.mjs`). The Arabic site preview stays in English: the image renderer cannot shape Arabic.
+- **Phones:** the ribbon's front card sits clear of its caption at every size, landscape included; project images run edge to edge; fields are 16px and tap targets 44px.

@@ -62,6 +62,22 @@ export function layoutTiles(cards: RibbonCard[]) {
   return { tiles, length: s + END }
 }
 
+/** Where each project sits in the pinned scroll, 0 to 1: `at` brings its first
+ *  card to the front, `from` and `to` bound the stretch where it is in focus. */
+export function projectStops(cards: RibbonCard[]) {
+  const { tiles } = layoutTiles(cards)
+  const first = tiles[0].center, span = tiles[tiles.length - 1].center - first
+  const p = (s: number) => (s - first) / span
+  const stops: { at: number; from: number; to: number }[] = []
+  tiles.forEach((tile, i) => {
+    if (i > 0 && tiles[i - 1].project === tile.project) return
+    const from = i === 0 ? 0 : p((tiles[i - 1].center + tile.center) / 2)
+    if (stops.length) stops[stops.length - 1].to = from
+    stops.push({ at: p(tile.center), from, to: 1 })
+  })
+  return stops
+}
+
 /** The camera's distance from the front card for a view of this aspect: it
  *  backs off on a narrow view until the card fits the width. */
 export function frontDistance(aspect: number) {
@@ -86,7 +102,7 @@ export function wind(s: number, y: number, focus: number, mirror: boolean, out: 
   // with it.
   const a = (s - focus) / RADIUS
   const y0 = CLIMB * RISE * a
-  const x0 = (mirror ? -1 : 1) * RADIUS * Math.sin(a)
+  const x0 = RADIUS * Math.sin(a)
   const z0 = RADIUS * Math.cos(a)
   // Tilt the path (about X) and lean it (about Z), then shift it so the card
   // in focus sits at the centre. Only the path turns: each card keeps standing
@@ -94,7 +110,9 @@ export function wind(s: number, y: number, focus: number, mirror: boolean, out: 
   // below without the cards in front leaning back.
   const y1 = y0 * COS_T - z0 * SIN_T
   const z1 = y0 * SIN_T + z0 * COS_T
-  out[0] = x0 * COS_R - y1 * SIN_R - CENTRE_X
+  // Arabic is the exact mirror image, lean included, so the composition (and
+  // the empty corner the caption sits in) flips with it.
+  out[0] = (mirror ? -1 : 1) * (x0 * COS_R - y1 * SIN_R - CENTRE_X)
   out[1] = x0 * SIN_R + y1 * COS_R - CENTRE_Y + LIFT + y
   out[2] = z1
 }

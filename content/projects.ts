@@ -1,7 +1,7 @@
 /**
  * The seven projects, in ribbon order (docs/brief.md, Project content).
- * Mikel's own copy: use it as written. Arabic is stubbed, so /ar shows the
- * English write-up until `ar` is filled in.
+ * `points` are Mikel's own copy: use them as written. The intros and all the
+ * Arabic were drafted from them on Dec 23, 2026: no fact in them is new.
  *
  * Images are in public/work/<slug>/, built from the raw captures by
  * screenshots-raw/build-picks.mjs. Every file is 2560x1600 WebP.
@@ -16,6 +16,9 @@ export type ProjectCopy = {
   category: string
   year: string
   role: string
+  /** For a client: what it is and what it does for the people using it. */
+  intro: string
+  /** For a developer: how it is built. Mikel's own notes, as written. */
   points: string[]
 }
 
@@ -58,11 +61,23 @@ const SOURCES: Source[] = [
       category: "Architecture & real estate / Bilingual EN · AR",
       year: "2026",
       role: "Design & development",
+      intro: "A site in English and Arabic for an architecture and real estate developer. Buyers filter the homes for sale, open the one they like, and ask about it on WhatsApp with the unit already filled in.",
       points: [
         "Bilingual English / Arabic site for an architecture and real estate developer, rebuilt from an approved static mockup: 39 routes exported as 78 static pages on Cloudflare Workers, with RTL through a stylis-plugin-rtl Emotion cache.",
         "A homes-for-sale store with eight filters held in the query string and unit-tested with Vitest, plus apartment pages with a lightbox and a WhatsApp enquiry prefilled per unit.",
         "Lenis smooth scroll on fine pointers only, a custom blend-mode cursor, and a Playwright script that compares every route against the mockup at three widths.",
         "SEO: per-page titles and descriptions in both languages with hreflang alternates, and a Google Business Profile set up for local search and Maps.",
+      ],
+    },
+    ar: {
+      category: "هندسة معمارية وعقارات / بالعربية والإنجليزية",
+      role: "التصميم والتطوير",
+      intro: "موقع بالعربية والإنجليزية لشركة هندسة معمارية وتطوير عقاري. يختار المشتري بين المنازل المعروضة للبيع، ويفتح ما يعجبه، ويسأل عنه عبر واتساب برسالة تتضمن الوحدة مسبقاً.",
+      points: [
+        "موقع ثنائي اللغة لشركة هندسة معمارية وتطوير عقاري، أُعيد بناؤه من تصميم ثابت معتمد: 39 مساراً صُدّرت إلى 78 صفحة ثابتة على Cloudflare Workers، مع دعم الاتجاه من اليمين إلى اليسار عبر ذاكرة Emotion وstylis-plugin-rtl.",
+        "متجر للمنازل المعروضة للبيع بثمانية فلاتر محفوظة في الرابط ومختبرة بـ Vitest، مع صفحات للشقق فيها معرض صور ورسالة واتساب جاهزة لكل وحدة.",
+        "تمرير سلس بـ Lenis للأجهزة ذات المؤشر الدقيق فقط، ومؤشر مخصّص، وسكربت Playwright يقارن كل صفحة بالتصميم على ثلاثة مقاسات.",
+        "SEO: عناوين وأوصاف لكل صفحة باللغتين مع وسوم hreflang، وملف Google Business Profile للبحث المحلي والخرائط.",
       ],
     },
   },
@@ -80,11 +95,23 @@ const SOURCES: Source[] = [
       category: "Short-stay rental / 3D floor plan",
       year: "2026",
       role: "Design & development",
+      intro: "A site that shows guests the apartment before they book. They walk through a 3D floor plan, send a booking request on WhatsApp, and find everything about their stay in a searchable guest manual.",
       points: [
         "Static marketing site and guest manual for a rental apartment: Next.js 15 App Router exported to plain files on Vercel, every string and room read from JSON the owner edits, and missing photos falling back to placeholder tiles.",
         "An SVG floor plan generated from room data that lazy-loads a react-three-fiber 3D view on first hover, focus or tap, with extruded walls, furniture and a camera that flies into the clicked room.",
         "A GSAP ScrollTrigger arrival up a drawn facade, Lenis smooth scroll, a validated booking form that hands off to WhatsApp, and a searchable, filterable guest manual kept out of search with noindex.",
         "SEO: hreflang across English, Arabic and French routes, Open Graph, a static sitemap and robots, and schema.org VacationRental plus FAQPage JSON-LD generated from the same data.",
+      ],
+    },
+    ar: {
+      category: "إيجار قصير الأمد / مخطط ثلاثي الأبعاد",
+      role: "التصميم والتطوير",
+      intro: "موقع يُري الضيوف الشقة قبل الحجز. يتجوّلون في مخطط ثلاثي الأبعاد، ويرسلون طلب الحجز عبر واتساب، ويجدون كل ما يخص إقامتهم في دليل قابل للبحث.",
+      points: [
+        "موقع تسويقي ثابت ودليل للضيوف لشقة للإيجار: Next.js 15 App Router مُصدَّر إلى ملفات ثابتة على Vercel، وكل نص وغرفة يُقرأ من ملفات JSON يعدّلها المالك، مع مربعات بديلة للصور الناقصة.",
+        "مخطط SVG يُولَّد من بيانات الغرف ويحمّل عرضاً ثلاثي الأبعاد بـ react-three-fiber عند أول تفاعل، بجدران مجسّمة وأثاث وكاميرا تنتقل إلى الغرفة المختارة.",
+        "مشهد وصول بـ GSAP ScrollTrigger على واجهة مرسومة، وتمرير سلس بـ Lenis، ونموذج حجز مع تحقّق من البيانات ينتقل إلى واتساب، ودليل للضيوف قابل للبحث والتصفية ومستبعد من نتائج البحث بـ noindex.",
+        "SEO: وسوم hreflang للإنجليزية والعربية والفرنسية، وOpen Graph، وخريطة موقع وملف robots، وبيانات schema.org من نوع VacationRental وFAQPage مولّدة من المصدر نفسه.",
       ],
     },
   },
@@ -102,10 +129,21 @@ const SOURCES: Source[] = [
       category: "Agency site / Bilingual EN · AR",
       year: "2026",
       role: "Custom web platform",
+      intro: "A marketing site for a brand agency, in English and Arabic. The Arabic is laid out from right to left, not just translated, and nothing tracks a visitor until they agree to it.",
       points: [
         "Bilingual English / Arabic marketing site on the Next.js 16 App Router with true RTL that physically flips CSS via a stylis-plugin-rtl Emotion cache and a direction-aware theme.",
         "GDPR-style consent-gated analytics across GA4, Meta Pixel and LinkedIn Insight Tag, plus SEO routes for sitemap, robots and metadata.",
         "An EmailJS contact form and a strict styled()-only component architecture throughout.",
+      ],
+    },
+    ar: {
+      category: "موقع وكالة / بالعربية والإنجليزية",
+      role: "منصة ويب مخصّصة",
+      intro: "موقع تسويقي لوكالة علامات تجارية بالعربية والإنجليزية. النسخة العربية مصمّمة من اليمين إلى اليسار، لا مترجمة فقط، ولا يُتتبَّع أي زائر قبل موافقته.",
+      points: [
+        "موقع تسويقي ثنائي اللغة على Next.js 16 App Router باتجاه حقيقي من اليمين إلى اليسار، يقلب CSS فعلياً عبر ذاكرة Emotion وstylis-plugin-rtl وسمة تراعي الاتجاه.",
+        "تحليلات لا تعمل إلا بعد الموافقة على نمط GDPR، تشمل GA4 وMeta Pixel وLinkedIn Insight Tag، مع مسارات SEO لخريطة الموقع وrobots والبيانات الوصفية.",
+        "نموذج تواصل عبر EmailJS، وبنية مكوّنات صارمة تعتمد styled() فقط.",
       ],
     },
   },
@@ -123,9 +161,19 @@ const SOURCES: Source[] = [
       category: "Architecture portfolio",
       year: "2026",
       role: "Design & development",
+      intro: "A portfolio for a junior architect in Beirut, made to put her work in front of studios. Each project opens into its renders, drawings and concept.",
       points: [
         "A portfolio that puts an architect's work in front of studios.",
         "A site for a junior architect in Beirut. Each project opens into its renders, drawings and concept, laid out so the work leads and the site stays out of the way. Smooth scrolling, a contact form that lands in her inbox, and a layout that holds up on a phone.",
+      ],
+    },
+    ar: {
+      category: "معرض أعمال معماري",
+      role: "التصميم والتطوير",
+      intro: "معرض أعمال لمعمارية في بداية مسيرتها في بيروت، صُمّم ليضع أعمالها أمام المكاتب الهندسية. يفتح كل مشروع على صوره ورسوماته وفكرته.",
+      points: [
+        "معرض يضع أعمال معمارية أمام المكاتب الهندسية.",
+        "موقع لمعمارية في بداية مسيرتها في بيروت. يفتح كل مشروع على صوره ورسوماته وفكرته، بترتيب يجعل العمل في الواجهة والموقع في الخلفية. تمرير سلس، ونموذج تواصل يصل إلى بريدها، وتصميم يعمل جيداً على الهاتف.",
       ],
     },
   },
@@ -143,9 +191,19 @@ const SOURCES: Source[] = [
       category: "E-commerce / Order-to-WhatsApp",
       year: "2026",
       role: "Solo developer",
+      intro: "An online store for custom printed records where the order ends in a WhatsApp chat, not a card form. The customer builds it on the site and sends it as a ready message.",
       points: [
         "Custom storefront where checkout hands off to WhatsApp: the order is composed client-side and delivered as a structured message, removing payment-gateway friction for a local market.",
         "Supabase backs the catalogue and order records; Cloudflare fronts delivery and caching.",
+      ],
+    },
+    ar: {
+      category: "تجارة إلكترونية / الطلب عبر واتساب",
+      role: "المطوّر الوحيد",
+      intro: "متجر لأسطوانات مطبوعة حسب الطلب، ينتهي فيه الطلب بمحادثة واتساب لا بنموذج بطاقة. يجهّز الزبون طلبه على الموقع ويرسله رسالةً جاهزة.",
+      points: [
+        "متجر مخصّص ينتقل فيه الدفع إلى واتساب: يُجهَّز الطلب في المتصفح ويُرسل كرسالة منظّمة، من دون تعقيدات بوابات الدفع في السوق المحلية.",
+        "يحفظ Supabase المنتجات وسجلات الطلبات، ويتولّى Cloudflare التوصيل والتخزين المؤقت.",
       ],
     },
   },
@@ -154,18 +212,29 @@ const SOURCES: Source[] = [
     url: "https://theoutletslb.com",
     tags: ["Shopify", "Liquid"],
     ...shots("the-outlets", "The Outlets", {
-      desktop: "a product page for 3D anime lamps",
+      desktop: "home page with the gadget and anime outlets side by side",
       mobile: "three phone screens: the home, a product and a collection",
-      overlays: ["home page", "the Gadget Outlet collection", "the anime products row", "frequently asked questions"],
+      overlays: ["a product page for 3D anime lamps", "the Gadget Outlet collection", "the anime products row", "frequently asked questions"],
     }),
     en: {
       title: "The Outlets",
       category: "E-commerce / Shopify",
       year: "Since 2022",
       role: "Co-founder & developer",
+      intro: "A gadget and anime store I co-founded and have run since 2022. I built the shop and I run it day to day, from the catalogue to the checkout.",
       points: [
         "Co-founded the business and built its custom Shopify Liquid storefront with bespoke sections and responsive product pages.",
         "Own product, operations and day-to-day decision-making, running the store end-to-end from catalogue and merchandising through to checkout.",
+      ],
+    },
+    ar: {
+      category: "تجارة إلكترونية / Shopify",
+      year: "منذ 2022",
+      role: "شريك مؤسس ومطوّر",
+      intro: "متجر للأدوات الذكية ومنتجات الأنمي شاركت في تأسيسه وأديره منذ 2022. بنيت المتجر وأديره يوماً بيوم، من المنتجات حتى الدفع.",
+      points: [
+        "شاركت في تأسيس المشروع وبنيت واجهته المخصّصة بـ Shopify Liquid، بأقسام مصمّمة له وصفحات منتجات متجاوبة.",
+        "أتولّى المنتج والعمليات والقرارات اليومية، وأدير المتجر كاملاً من المنتجات والعرض حتى الدفع.",
       ],
     },
   },
@@ -183,9 +252,20 @@ const SOURCES: Source[] = [
       category: "E-commerce / Shopify",
       year: "Jan 2026",
       role: "Freelance",
+      intro: "A Shopify store for a nutrition brand, designed for phones first and handed over fully set up, from the product pages to the store settings.",
       points: [
         "Conversion-focused Shopify storefront with Liquid theming, custom sections and mobile-first responsive design.",
         "Delivered end-to-end as a freelance engagement: custom product and collection templates, theme performance tuning, and full store configuration.",
+      ],
+    },
+    ar: {
+      category: "تجارة إلكترونية / Shopify",
+      year: "يناير 2026",
+      role: "عمل حر",
+      intro: "متجر Shopify لعلامة مكمّلات غذائية، مصمّم للهاتف أولاً ومسلَّم جاهزاً بالكامل، من صفحات المنتجات إلى إعدادات المتجر.",
+      points: [
+        "متجر Shopify يركّز على المبيعات، بقالب Liquid وأقسام مخصّصة وتصميم متجاوب يبدأ من الهاتف.",
+        "تنفيذ كامل كعمل حر: قوالب مخصّصة للمنتجات والمجموعات، وتحسين أداء القالب، وإعداد المتجر كاملاً.",
       ],
     },
   },
@@ -195,3 +275,6 @@ export const projects = (locale: Locale): Project[] =>
   SOURCES.map(({ en, ar, ...p }) => ({ ...p, copy: locale === "ar" ? localized(en, ar) : en }))
 
 export const projectSlugs = SOURCES.map((p) => p.slug)
+
+/** The one after it, round to the first again. */
+export const nextOf = (list: Project[], slug: string) => list[(list.findIndex((p) => p.slug === slug) + 1) % list.length]

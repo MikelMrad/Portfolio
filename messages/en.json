@@ -29,8 +29,8 @@
     "label": "Front-end & mobile lead · Freelance developer · Beirut · Working worldwide",
     "first": "Mikel",
     "last": "Mrad",
-    "line": "Commerce, interfaces, and the details in between.",
-    "support": "I build fast, careful storefronts and web apps in Next.js, React Native and Shopify, from first sketch to launch.",
+    "line": "I build online stores, websites and apps, from first sketch to launch.",
+    "support": "Commerce, interfaces, and the details in between. Fast, careful work in Next.js, React Native and Shopify, in English and Arabic.",
     "status": "Open to freelance",
     "start": "Start a project",
     "work": "View work",
@@ -45,7 +45,12 @@
     "visit": "Visit the site",
     "role": "Role",
     "images": "Images",
-    "loading": "Loading work"
+    "loading": "Loading work",
+    "viewProject": "View project",
+    "next": "Next project",
+    "built": "How it's built",
+    "all": "All work",
+    "caseTitle": "{title}: case study | Mikel Mrad"
   },
   "contact": {
     "label": "Contact",
@@ -70,7 +75,15 @@
       "sending": "Sending...",
       "received": "Received.",
       "reply": "I'll be in touch shortly.",
-      "error": "Something went wrong. Email me directly."
+      "error": "Something went wrong. Email me directly.",
+      "type": "Project type",
+      "types": {
+        "stores": "Online store",
+        "websites": "Website",
+        "apps": "App",
+        "other": "Something else"
+      },
+      "whatsapp": "Send on WhatsApp"
     }
   },
   "stack": {
@@ -83,5 +96,8 @@
   "notFound": {
     "title": "This page doesn't exist.",
     "back": "Back home"
+  },
+  "services": {
+    "all": "All prices and Care plans"
   }
 }

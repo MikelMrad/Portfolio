@@ -28,7 +28,7 @@ declare module "@mui/material/styles" {
 /** Dark is the default. Every text pair passes WCAG AA in both. */
 export const TONES: Record<"dark" | "light", Tone> = {
   dark: {
-    bg: "#0B0B0B", surface: "#131313", line: "#1E1E1E",
+    bg: "#0B0B0B", surface: "#131313", line: "#272727",
     ink: "#ECE7DF", inkMuted: "#B9B3AA", inkSubtle: "#8F8A82",
     accent: "#B79CFF", onAccent: "#0B0B0B",
   },
@@ -62,6 +62,11 @@ export const LAYOUT = {
 export const BREAKPOINTS = { xs: 0, sm: 600, md: 768, lg: 1200, xl: 1536 } as const
 export const DESKTOP = `@media (min-width: ${BREAKPOINTS.md}px)`
 
+/** Below DESKTOP. */
+export const PHONE = `@media (max-width: ${BREAKPOINTS.md - 1}px)`
+/** A phone on its side: wide enough for the desktop layout, but barely tall. */
+export const SHORT = "@media (max-height: 500px)"
+
 export const EASE = {
   /** GSAP names, for timelines. */
   reveal: "expo.inOut",
@@ -82,6 +87,12 @@ export const TYPE = {
     fontSize: "clamp(64px, 11.7vw, 168px)",
     ...arabic({ lineHeight: 1.1 }),
   },
+  /** The h1 of /pricing and /stack: the hero name's voice, one step down. */
+  title: {
+    fontFamily: FONTS.display, fontWeight: 400, letterSpacing: "-0.045em", lineHeight: 0.95,
+    fontSize: "clamp(56px, 8vw, 120px)",
+    ...arabic({ lineHeight: 1.25 }),
+  },
   h2: {
     fontFamily: FONTS.display, fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 1.04,
     fontSize: "clamp(36px, 2.2vw + 26px, 56px)",
@@ -99,7 +110,7 @@ export const TYPE = {
   },
   label: {
     fontFamily: FONTS.mono, fontWeight: 400, letterSpacing: "0.1em", textTransform: "uppercase" as const,
-    fontSize: 11, lineHeight: 1.6,
+    fontSize: 12, lineHeight: 1.6,
     ...arabic({ fontSize: 13 }),
   },
 } as const
@@ -122,6 +133,15 @@ export function makeTheme(direction: "ltr" | "rtl") {
           html: { WebkitTextSizeAdjust: "100%" },
           body: { background: tone("bg"), color: tone("ink"), ...TYPE.body, overflowX: "clip" },
           "::selection": { background: tone("accent"), color: tone("onAccent") },
+          // The theme switch opens from the seam up the middle, like the intro
+          // (ThemeToggle in Nav.tsx), and so does a new page (nav/seamNav.ts).
+          "::view-transition-old(root)": { animation: "none", mixBlendMode: "normal" },
+          "::view-transition-new(root)": { animation: "mm-part 700ms cubic-bezier(0.87, 0, 0.13, 1)", mixBlendMode: "normal" },
+          "@keyframes mm-part": { from: { clipPath: "inset(0 50% 0 50%)" }, to: { clipPath: "inset(0 0 0 0)" } },
+          // The next project's thumbnail growing into its first image.
+          "::view-transition-group(mm-shot)": { animationDuration: "700ms", animationTimingFunction: "cubic-bezier(0.87, 0, 0.13, 1)" },
+          // A line rising out of its mask, for text that changes in place.
+          "@keyframes mm-rise": { from: { transform: "translate3d(0, 105%, 0)" }, to: { transform: "none" } },
           ":focus-visible": { outline: `1px solid ${tone("accent")}`, outlineOffset: 4 },
           "a": { color: "inherit", textDecoration: "none" },
           "button": { font: "inherit", color: "inherit", background: "none", border: 0, padding: 0, cursor: "pointer" },

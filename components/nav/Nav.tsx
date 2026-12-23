@@ -1,13 +1,16 @@
 "use client"
 import { Decode } from "@/components/ui/Decode"
 import { SeamLabel, seam } from "@/components/ui/seam"
+import { flushSync } from "react-dom"
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react"
 import { styled, useColorScheme } from "@mui/material/styles"
 import { useLocale, useTranslations } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
+import { PageLink } from "./PageLink"
+import { seamTransition } from "./seamNav"
 import { Monoline } from "@/components/logo/Monoline"
 import { lockScroll, scrollToTarget, unlockScroll } from "@/components/providers/SmoothScroll"
-import { DESKTOP, EASE, LAYOUT, TYPE, tone } from "@/theme/theme"
+import { DESKTOP, EASE, LAYOUT, SHORT, TONES, TYPE, tone } from "@/theme/theme"
 
 /**
  * The same nav on every page: Work, Pricing, Stack, Start a project, then the
@@ -24,12 +27,22 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const sheet = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) return
     lockScroll()
     closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { 
+      if (e.key === "Escape") setOpen(false)
+      if (e.key !== "Tab") return
+      // Focus stays in the sheet while it covers the page.
+      const all = sheet.current?.querySelectorAll<HTMLElement>("a[href], button")
+      if (!all?.length) return
+      const first = all[0], last = all[all.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
     window.addEventListener("keydown", onKey)
     const menu = menuRef.current
     return () => {
@@ -45,14 +58,14 @@ export function Nav() {
     <>
       <Skip href="#main">{t("skip")}</Skip>
       <Bar data-scrolled={scrolled}>
-        <PageLink href="/" variant="home" aria-label={t("home")}>
+        <NavPage href="/" variant="home" aria-label={t("home")}>
           <Monoline size={28} strokeWidth={5} />
-        </PageLink>
+        </NavPage>
 
         <Links aria-label={t("label")}>
           <HashLink hash="work"><Decode>{t("work")}</Decode></HashLink>
-          <PageLink href="/pricing"><Decode>{t("pricing")}</Decode></PageLink>
-          <PageLink href="/stack"><Decode>{t("stack")}</Decode></PageLink>
+          <NavPage href="/pricing"><Decode>{t("pricing")}</Decode></NavPage>
+          <NavPage href="/stack"><Decode>{t("stack")}</Decode></NavPage>
           <HashLink hash="contact" variant="cta"><SeamLabel>{t("start")}</SeamLabel></HashLink>
           <Sep aria-hidden />
           <LangToggle />
@@ -65,19 +78,19 @@ export function Nav() {
       </Bar>
 
       {open && (
-        <Sheet id="mm-menu" role="dialog" aria-modal="true" aria-label={t("label")}>
+        <Sheet ref={sheet} id="mm-menu" role="dialog" aria-modal="true" aria-label={t("label")}>
           <SheetTop>
-            <PageLink href="/" variant="home" aria-label={t("home")} onNavigate={close}>
+            <NavPage href="/" variant="home" aria-label={t("home")} onNavigate={close}>
               <Monoline size={28} strokeWidth={5} />
-            </PageLink>
+            </NavPage>
             <MenuButton ref={closeRef} type="button" onClick={close} style={{ display: "inline-flex" }}>
               {t("close")}
             </MenuButton>
           </SheetTop>
           <SheetLinks aria-label={t("label")}>
             <HashLink hash="work" variant="big" onNavigate={close}>{t("work")}</HashLink>
-            <PageLink href="/pricing" variant="big" onNavigate={close}>{t("pricing")}</PageLink>
-            <PageLink href="/stack" variant="big" onNavigate={close}>{t("stack")}</PageLink>
+            <NavPage href="/pricing" variant="big" onNavigate={close}>{t("pricing")}</NavPage>
+            <NavPage href="/stack" variant="big" onNavigate={close}>{t("stack")}</NavPage>
           </SheetLinks>
           <HashLink hash="contact" variant="sheetCta" onNavigate={close}><SeamLabel>{t("start")}</SeamLabel></HashLink>
           <SheetFoot>
@@ -95,22 +108,10 @@ function subscribeScroll(cb: () => void) {
   return () => window.removeEventListener("scroll", cb)
 }
 
-/** A link to a page: from another page it navigates (and lands at the top);
- *  on that page already it glides back to the top instead of doing nothing. */
-function PageLink({
-  href, children, variant = "item", onNavigate, ...rest
-}: { href: "/" | "/pricing" | "/stack"; children: ReactNode; variant?: "home" | "item" | "big"; onNavigate?: () => void; "aria-label"?: string }) {
-  const pathname = usePathname()
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    onNavigate?.()
-    if (pathname !== href || e.metaKey || e.ctrlKey || e.shiftKey) return
-    e.preventDefault()
-    // Next frame: the menu sheet has closed by then and released the scroll.
-    requestAnimationFrame(() => scrollToTarget(0))
-    if (location.hash) history.replaceState(null, "", `${location.pathname}${location.search}`)
-  }
+/** The nav's page links, dressed: the bar's label or the sheet's big line. */
+function NavPage({ variant = "item", onNavigate, ...rest }: { href: "/" | "/pricing" | "/stack"; children: ReactNode; variant?: "home" | "item" | "big"; onNavigate?: () => void; "aria-label"?: string }) {
   const As = { home: Home, item: Item, big: Big }[variant]
-  return <As href={href} aria-current={pathname === href && href !== "/" ? "page" : undefined} onClick={onClick} {...rest}>{children}</As>
+  return <As {...rest} onClick={onNavigate} />
 }
 
 /** A link to a landing section: glides when already on the landing. */
@@ -125,7 +126,7 @@ function HashLink({
     scrollToTarget(`#${hash}`)
     history.replaceState(null, "", `${location.pathname}#${hash}`)
   }
-  const As = { item: Item, cta: Cta, big: Big, sheetCta: SheetCta }[variant]
+  const As = { item: HashItem, cta: Cta, big: HashBig, sheetCta: SheetCta }[variant]
   return <As href={{ pathname: "/", hash }} onClick={onClick}>{children}</As>
 }
 
@@ -150,8 +151,23 @@ function ThemeToggle() {
   // `mode` is undefined on the first render, matching the server's markup.
   const { mode, setMode } = useColorScheme()
   const light = mode === "light"
+  const pathname = usePathname()
+
+  // The browser's own bar follows the theme in use (a navigation resets it).
+  useEffect(() => {
+    if (mode !== "light" && mode !== "dark") return
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", TONES[mode].bg)
+  }, [mode, pathname])
+
+  // The new theme opens from the middle of the screen, like the intro's
+  // curtains. A plain switch where that isn't supported or motion is reduced.
+  const flip = () => seamTransition(() => {
+    const next = light ? "dark" : "light"
+    flushSync(() => setMode(next))
+    document.documentElement.setAttribute("data-theme", next)
+  })
   return (
-    <Toggle type="button" onClick={() => setMode(light ? "dark" : "light")} aria-label={t("themeAria")} aria-pressed={light}>
+    <Toggle type="button" onClick={flip} aria-label={t("themeAria")} aria-pressed={light}>
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
         <circle cx="6" cy="6" r="5.5" fill="none" stroke="currentColor" />
         <path d="M6 .5a5.5 5.5 0 0 0 0 11z" fill="currentColor" />
@@ -179,9 +195,10 @@ const Bar = styled("header")({
   transition: `background-color 300ms ${EASE.hoverCss}, border-color 300ms ${EASE.hoverCss}`,
   '&[data-scrolled="true"]': { backgroundColor: tone("bg"), borderBottomColor: tone("line") },
   [DESKTOP]: { height: LAYOUT.nav.desktop, paddingInline: LAYOUT.margin.desktop },
+  [SHORT]: { height: LAYOUT.nav.mobile },
 })
 
-const Home = styled(Link)({
+const Home = styled(PageLink)({
   display: "flex", alignItems: "center", minHeight: 44, color: tone("ink"),
   transition: "opacity 300ms",
   // Hidden while the intro plays; it fades in as the curtains finish.
@@ -190,19 +207,22 @@ const Home = styled(Link)({
 
 const Links = styled("nav")({
   display: "none",
-  [DESKTOP]: { display: "flex", alignItems: "center", gap: 32 },
+  [DESKTOP]: { display: "flex", alignItems: "center", gap: "clamp(12px, 5vw - 26px, 32px)", whiteSpace: "nowrap" },
 })
 
-const Item = styled(Link)({
+const item = {
   ...TYPE.label,
   minHeight: 44, display: "inline-flex", alignItems: "center", color: tone("ink"),
   transition: hover,
   "&:hover": { color: tone("accent") },
   '&[aria-current="page"]': { color: tone("accent") },
-})
+}
+const Item = styled(PageLink)(item)
+const HashItem = styled(Link)(item)
 
-const Cta = styled(Item)({
-  minHeight: 40, paddingInline: 18,
+const Cta = styled(Link)({
+  ...item,
+  minHeight: 44, paddingInline: 18,
   ...seam("outline"),
   // Item's hover colour would paint the label the colour of its ground.
   "&:hover": { color: tone("onAccent") },
@@ -229,24 +249,38 @@ const MenuButton = styled("button")({
   [DESKTOP]: { display: "none" },
 })
 
+const EXPO = "cubic-bezier(0.87, 0, 0.13, 1)"
+
 const Sheet = styled("div")({
   position: "fixed", inset: 0, zIndex: 60, background: tone("bg"),
   display: "flex", flexDirection: "column", gap: 40,
-  paddingInline: LAYOUT.margin.mobile, paddingBottom: 32,
+  paddingInline: LAYOUT.margin.mobile, paddingBottom: 32, overflowY: "auto", overscrollBehavior: "contain",
+  [SHORT]: { gap: 20, paddingBottom: 12 },
+  // Drops open like a blind; its links then rise one after the other.
+  animation: `mm-blind 500ms ${EXPO} both`,
+  "@keyframes mm-blind": { from: { clipPath: "inset(0 0 100% 0)" }, to: { clipPath: "inset(0 0 0 0)" } },
   [DESKTOP]: { display: "none" },
 })
 
 const SheetTop = styled("div")({
-  height: LAYOUT.nav.mobile, display: "flex", alignItems: "center", justifyContent: "space-between",
+  height: LAYOUT.nav.mobile, flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between",
 })
 
-const SheetLinks = styled("nav")({ display: "flex", flexDirection: "column", gap: 8, marginTop: 24 })
+const SheetLinks = styled("nav")({ display: "flex", flexDirection: "column", gap: 8, marginTop: 24,
+  [SHORT]: { flexDirection: "row", justifyContent: "space-between", marginTop: 0 },
+  "& > a": { animation: `mm-enter 500ms ${EASE.hoverCss} 260ms both` },
+  "& > a:nth-of-type(2)": { animationDelay: "320ms" },
+  "& > a:nth-of-type(3)": { animationDelay: "380ms" },
+  "@keyframes mm-enter": { from: { opacity: 0, transform: "translate3d(0, 24px, 0)" }, to: { opacity: 1, transform: "none" } },
+})
 
-const Big = styled(Link)({
-  ...TYPE.h2,
+const Big = styled(PageLink)({
+  ...TYPE.h2, fontSize: "clamp(48px, 14vw, 72px)", [SHORT]: { fontSize: 44 },
   color: tone("ink"),
   '&[aria-current="page"]': { color: tone("accent") },
 })
+
+const HashBig = styled(Link)({ ...TYPE.h2, fontSize: "clamp(48px, 14vw, 72px)", [SHORT]: { fontSize: 44 }, color: tone("ink") })
 
 const SheetCta = styled(Link)({
   ...TYPE.label,

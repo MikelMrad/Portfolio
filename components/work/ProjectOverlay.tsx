@@ -1,20 +1,22 @@
 "use client"
 import { SeamLabel, seam } from "@/components/ui/seam"
-import { Fragment, useEffect, useId, useRef } from "react"
-import Image from "next/image"
+import { useEffect, useId, useRef, type MouseEvent } from "react"
+import { flushSync } from "react-dom"
 import { styled } from "@mui/material/styles"
 import gsap from "gsap"
 import { useTranslations } from "next-intl"
-import type { Project } from "@/content/projects"
-import { lockScroll, unlockScroll } from "@/components/providers/SmoothScroll"
+import { nextOf, type Project } from "@/content/projects"
+import { seamTransition } from "@/components/nav/seamNav"
+import { lockScroll, scrollToTarget, unlockScroll } from "@/components/providers/SmoothScroll"
 import { DESKTOP, EASE, LAYOUT, TYPE, tone } from "@/theme/theme"
-import { closeProject, useProjectParam } from "./projectParam"
+import { CaseStudy } from "./CaseStudy"
+import { closeProject, swapProject, useProjectParam } from "./projectParam"
 
 /**
  * Where the work is actually read (docs/brief.md, Project overlay): a full-
- * screen surface panel that slides up over everything, with the write-up and
- * then every image. ?project=<slug> in the URL, so it can be shared and the
- * back button closes it. Close, Esc or back; focus is trapped inside and
+ * screen surface panel that slides up over everything, holding the project's
+ * CaseStudy. The URL becomes /work/<slug>, the project's own page, so sharing
+ * or refreshing it opens that page, and the back button closes the panel. Close, Esc or back; focus is trapped inside and
  * returns to whatever opened it.
  *
  * It stays mounted and renders the last project it showed, so it can slide
@@ -22,12 +24,31 @@ import { closeProject, useProjectParam } from "./projectParam"
  */
 export function ProjectOverlay({ projects }: { projects: Project[] }) {
   const t = useTranslations("work")
+  const tNav = useTranslations("nav")
   const { current, last } = useProjectParam()
   const project = projects.find((p) => p.slug === (current ?? last)) ?? null
   const open = current !== null && project !== null
   const panel = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const titleId = useId()
+  const next = project && nextOf(projects, project.slug)
+
+  const goNext = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!next || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    seamTransition(() => {
+      flushSync(() => swapProject(next.slug))
+      panel.current?.scrollTo(0, 0)
+      closeRef.current?.focus({ preventScroll: true })
+    }, { morph: true })
+  }
+
+  // Closing may go through the browser's back, which settles on its own time:
+  // glide once the page has its scroll back.
+  const start = () => {
+    closeProject()
+    setTimeout(() => scrollToTarget("#contact"), 150)
+  }
 
   useEffect(() => {
     const el = panel.current
@@ -73,39 +94,16 @@ export function ProjectOverlay({ projects }: { projects: Project[] }) {
       inert={!open}
       data-lenis-prevent
     >
-      {project && (
+      {project && next && (
         <>
           <Bar>
-            <Label dir="auto">{project.copy.category} · {project.copy.year}</Label>
+            <Label dir="auto">{`${project.copy.category} · ${project.copy.year}`.replaceAll(" · ", "\u00a0· ")}</Label>
             <Close ref={closeRef} type="button" onClick={closeProject}>{t("close")}</Close>
           </Bar>
 
-          <Body>
-            <Title id={titleId} dir="auto">{project.copy.title}</Title>
-            <Role dir="auto"><Dim>{t("role")}</Dim> {project.copy.role}</Role>
-            <Points>
-              {project.copy.points.map((point) => <p key={point} dir="auto">{point}</p>)}
-            </Points>
-            <Tags>
-              {project.tags.map((tag, n) => (
-                <Fragment key={tag}>
-                  {n > 0 && <Dim aria-hidden>·</Dim>}
-                  <span dir="ltr">{tag}</span>
-                </Fragment>
-              ))}
-            </Tags>
-            {project.url && (
-              <Live href={project.url} target="_blank" rel="noopener noreferrer"><SeamLabel>{`${t("visit")} ↗`}</SeamLabel></Live>
-            )}
-          </Body>
-
-          <Gallery aria-label={t("images")}>
-            {project.gallery.map((shot) => (
-              <Shot key={shot.src}>
-                <Image src={shot.src} alt={shot.alt} width={2560} height={1600} sizes="(min-width: 768px) calc(100vw - 160px), 100vw" />
-              </Shot>
-            ))}
-          </Gallery>
+          <CaseStudy project={project} next={next} as="h2" titleId={titleId} onNext={goNext}>
+            <End><Start type="button" onClick={start}><SeamLabel>{tNav("start")}</SeamLabel></Start></End>
+          </CaseStudy>
         </>
       )}
     </Panel>
@@ -135,37 +133,8 @@ const Close = styled("button")({
   "&:hover": { color: tone("accent") },
 })
 
-const Body = styled("div")({
-  display: "flex", flexDirection: "column", gap: 24,
-  paddingInline: LAYOUT.margin.mobile, paddingBlock: "48px 64px",
-  [DESKTOP]: { paddingInline: LAYOUT.margin.desktop, paddingBlock: "80px 96px" },
-})
-
-const Title = styled("h2")({ ...TYPE.display, fontSize: "clamp(48px, 7vw, 112px)", margin: 0 })
-
-const Role = styled("p")({ ...TYPE.label, margin: 0 })
-
-const Dim = styled("span")({ color: tone("inkSubtle") })
-
-const Points = styled("div")({
-  display: "flex", flexDirection: "column", gap: 16, maxWidth: LAYOUT.text,
-  "& p": { ...TYPE.body, margin: 0, color: tone("inkMuted") },
-})
-
-const Tags = styled("p")({ ...TYPE.label, margin: 0, display: "flex", flexWrap: "wrap", gap: "4px 10px" })
-
-const Live = styled("a")({
-  ...TYPE.label, alignSelf: "flex-start", minHeight: 48, paddingInline: 28, display: "inline-flex", alignItems: "center",
-  ...seam("outline"),
-})
-
-const Gallery = styled("section")({
-  display: "flex", flexDirection: "column", gap: 24,
-  paddingInline: LAYOUT.margin.mobile, paddingBottom: 64,
-  [DESKTOP]: { paddingInline: LAYOUT.margin.desktop, paddingBottom: 96 },
-})
-
-const Shot = styled("figure")({
-  margin: 0, border: `1px solid ${tone("line")}`,
-  "& img": { width: "100%", height: "auto" },
+const End = styled("div")({ display: "flex", justifyContent: "center", paddingBlock: 48 })
+const Start = styled("button")({
+  ...TYPE.label, minHeight: 48, paddingInline: 28, display: "inline-flex", alignItems: "center",
+  ...seam("fill"),
 })

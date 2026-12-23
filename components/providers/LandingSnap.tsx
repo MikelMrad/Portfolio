@@ -27,7 +27,7 @@ export function LandingSnap() {
         const el = document.getElementById(id)
         return el ? el.getBoundingClientRect().top + window.scrollY : null
       }
-      removers = [0, top("work"), top("contact")]
+      removers = [0, top("work"), top("services"), top("contact")]
         .filter((v): v is number => v !== null)
         .map((v) => snap.add(Math.round(v)))
     }

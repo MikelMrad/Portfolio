@@ -2,8 +2,10 @@
 import { useSyncExternalStore } from "react"
 
 /**
- * Which project overlay is open, held in the URL as ?project=<slug> so an
- * overlay can be shared, and closed with the browser's back button.
+ * Which project overlay is open, held in the URL as /work/<slug>: the address
+ * of the project's own page (app/[locale]/work/[slug]), so a shared link or a
+ * refresh lands there, and the back button closes the overlay. Only the
+ * landing mounts this, so only a pushed entry ever puts the two together.
  *
  * `last` outlives `current`: the overlay keeps rendering the project it is
  * sliding away with. Next.js patches history.pushState, so the entries made
@@ -12,10 +14,10 @@ import { useSyncExternalStore } from "react"
 type State = { current: string | null; last: string | null }
 
 let state: State = { current: null, last: null }
-let synced = false
 const listeners = new Set<() => void>()
 
-const fromUrl = () => new URLSearchParams(window.location.search).get("project")
+const fromUrl = () => window.location.pathname.match(/^(?:\/ar)?\/work\/([^/]+)\/?$/)?.[1] ?? null
+const urlOf = (slug: string) => `${/^\/ar(\/|$)/.test(window.location.pathname) ? "/ar" : ""}/work/${slug}`
 
 function set(current: string | null) {
   if (current === state.current) return
@@ -24,7 +26,7 @@ function set(current: string | null) {
 }
 
 function subscribe(cb: () => void) {
-  if (!synced) { synced = true; set(fromUrl()) }
+  set(fromUrl())
   const onPop = () => set(fromUrl())
   listeners.add(cb)
   window.addEventListener("popstate", onPop)
@@ -42,21 +44,20 @@ export const useProjectParam = () => useSyncExternalStore(subscribe, () => state
 export const isProjectOpen = () => state.current !== null
 
 export function openProject(slug: string) {
-  const url = new URL(window.location.href)
-  url.searchParams.set("project", slug)
-  url.hash = ""
   // Only our own flag: Next's patched pushState adds its router state itself,
   // and skips syncing its router if handed a state that already carries it.
-  window.history.pushState({ mmProject: true }, "", url)
+  window.history.pushState({ mmProject: true }, "", urlOf(slug))
   set(slug)
 }
 
+/** On to another project from inside the overlay. Replaces the entry rather
+ *  than adding one, so Close and the back button still leave the overlay. */
+export function swapProject(slug: string) {
+  window.history.replaceState({ mmProject: true }, "", urlOf(slug))
+  set(slug)
+}
+
+/** Always a step back: every open overlay is an entry pushed by openProject. */
 export function closeProject() {
-  // Opened from this page: step back, so the back button never reopens it.
-  // Arrived on a shared link: drop the parameter in place.
-  if (window.history.state?.mmProject) { window.history.back(); return }
-  const url = new URL(window.location.href)
-  url.searchParams.delete("project")
-  window.history.replaceState({}, "", url)
-  set(null)
+  window.history.back()
 }

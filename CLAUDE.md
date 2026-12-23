@@ -31,10 +31,11 @@ changing anything, and keep it in step when a decision changes. The previous
 site (a non-scrolling bento grid with a portfolio variant on
 portfolio.mikelmrad.dev) is in git history before this rebuild.
 
-- `/` landing: intro reveal, Hero, Work ribbon, Contact.
+- `/` landing: intro reveal, Hero, Work ribbon, Services, Contact.
+- `/work/<slug>`: one project, prerendered, with its own metadata and preview.
 - `/pricing`: services and prices, inclusions, Care plans, how I work, FAQ, Contact.
 - `/stack`: York Press experience, stack, education, Contact.
-- Arabic under `/ar` (`/ar`, `/ar/pricing`, `/ar/stack`), mirrored.
+- Arabic under `/ar` (every page above), mirrored.
 - portfolio.mikelmrad.dev is retired: every path 308s to mikelmrad.dev.
 
 Built on `main`. **Nothing is pushed until Mikel says so.**
@@ -65,23 +66,27 @@ Built on `main`. **Nothing is pushed until Mikel says so.**
   pass-through that only exists for `app/not-found.tsx`.
 - **Copy** lives in `messages/*.json` (interface strings) and `content/*.ts`
   (projects, pricing, experience; typed, with `en` complete and `ar` partial).
-  Arabic is stubbed: `i18n/request.ts` and `localized()` in `content/site.ts`
-  merge it over English, so anything untranslated reads in English instead of
-  breaking. Paragraphs that may fall back to English on `/ar` carry
-  `dir="auto"`, or bidi moves their full stops.
+  Arabic is complete (drafted Dec 23, for Mikel to review); `i18n/request.ts`
+  and `localized()` in `content/site.ts` merge it over English, so a string
+  added in English only still reads. Don't put `dir="auto"` on a line that may
+  open with a Latin word ("SEO: ...") in Arabic: it turns left to right.
 - **Theme.** `theme/theme.ts` holds every token. Colours are MUI CSS variables
   under `palette.tone`, switched by `html[data-theme]`; write `tone("ink")`,
   which is just `var(--mm-palette-tone-ink)` and works in styled(), inline
   styles and GSAP. `InitColorSchemeScript` sets the saved theme before paint
   (dark by default, saved under `mm-theme`). Type styles are `TYPE.*`;
   `DESKTOP` is the 768px media query.
+  The toggle (Nav.tsx) wraps the switch in a view transition; its keyframes are
+  in the CssBaseline overrides.
+- **Inner pages.** `/pricing` and `/stack` are built from `components/ui/Split.tsx`
+  (page title, heading in columns 1-4, content in 5-12). Reuse it for new blocks.
 - **Scroll.** `components/providers/SmoothScroll.tsx` runs Lenis on fine
   pointers only (native on touch and under reduced motion), driven by GSAP's
   ticker. Use its `lockScroll`, `unlockScroll` and `scrollToTarget` rather
   than touching Lenis or `overflow` directly.
 - **Intro.** `components/intro/boot.ts` is inlined in `<head>`: it adds
   `html.js` and sets `html[data-intro="skip"]` unless the page loading is the
-  landing with no hash and no `?project=`. So it plays on every full load or
+  landing with no hash. So it plays on every full load or
   refresh of the landing, and never after a client-side navigation. `MonolineReveal`
   plays the timeline, cues the hero at 1.7s (`components/intro/signal.ts`) and
   sets the skip attribute when it ends, which also fades the nav logo in.
@@ -121,15 +126,36 @@ Built on `main`. **Nothing is pushed until Mikel says so.**
   - Cards come from one texture atlas: `node scripts/make-atlas.mjs` after
     changing any card image writes `public/work/atlas.webp` and
     `content/atlas.json` (looked up by `slug:kind`, so order never matters).
-  - The overlay is `?project=<slug>` (`projectParam.ts`). Only pass our own
-    flag to `history.pushState`: Next's patched pushState skips syncing its
-    router if handed a state that already carries its internals.
+  - The overlay and the project page both render `CaseStudy.tsx`. Opening a
+    card pushes `/work/<slug>` with history.pushState (`projectParam.ts`): the
+    landing stays mounted, a refresh gives the real page. Only pass our own
+    flag to `history.pushState`: Next's patched version skips syncing its
+    router if handed a state that already carries its internals. Old
+    `?project=` links redirect in next.config.ts.
+  - `node scripts/make-og.mjs` rebuilds the project link previews after
+    changing a `desktop.webp`.
+  - The index and caption over the ribbon read `projectStops()` in `spiral.ts`,
+    which maps each project to its stretch of the pinned scroll. The overlay's
+    Next project uses `swapProject` (replaceState), never `openProject`, or
+    Close would step back through every project seen.
+- **Phones.** `PHONE` (below 768) and `SHORT` (under 500px tall, a phone on its
+  side) in theme.ts. Checked at 320x568, 390x844, 667x375, 844x390 and
+  768x1024. Form fields stay at 16px (iOS zooms in under that), tap targets at
+  44px, and full-height sections use svh. `View` in WorkSection lifts the
+  ribbon so the caption never covers the front card.
+- **Page transitions.** `components/nav/seamNav.ts`: `useSeamPush()` navigates
+  inside a view transition held until `SeamArrival` (in the layout) sees the
+  new pathname, 1.2s at most. Link to pages with `PageLink`, which uses it.
+  `morph` grows the next project's thumbnail into its first image.
+- **Project type.** `components/contact/projectType.ts` is a tiny store shared by
+  the form and the service rows on /pricing and the landing, which preselect it
+  through `useStartProject`.
 - **Contact form.** `components/contact/ContactForm.tsx`, EmailJS with the
   old site's template variables. Needs `NEXT_PUBLIC_EMAILJS_SERVICE_ID`,
   `_TEMPLATE_ID` and `_PUBLIC_KEY` (Vercel, and `.env.local` to send from a dev
   machine). The SDK is imported on submit only. Has a honeypot field.
 - **Snap.** `LandingSnap` adds proximity snap points (Lenis Snap) at Hero,
-  Work and Contact, re-measured on every ScrollTrigger refresh. Nothing inside
+  Work, Services and Contact, re-measured on every ScrollTrigger refresh. Nothing inside
   the ribbon's pinned stretch.
 
 ## Rules
@@ -152,7 +178,7 @@ Built on `main`. **Nothing is pushed until Mikel says so.**
 - Next 16: `params` is a Promise (`PageProps<"/[locale]">`,
   `LayoutProps<...>`); `next/image` uses `preload`, not `priority`.
 
-## Status (Dec 12, 2026)
+## Status (Dec 23, 2026)
 
 Built and verified: routing and redirects, theme and tokens, fonts, nav with
 mobile sheet, smooth scroll, the intro reveal, the hero, the Work ribbon with
@@ -163,7 +189,7 @@ preview tags (`pageMeta` in i18n/seo.ts), one Open Graph image per locale
 Person JSON-LD. The preview image routes are excluded from proxy.ts so
 /en/opengraph-image is never redirected.
 
-Initial JS is ~306KB gzipped. The budget is ≤ 300KB (Mikel dropped the
+Initial JS is ~302KB gzipped on the landing, ~280KB elsewhere. The budget is ≤ 300KB (Mikel dropped the
 original 150KB: React and Next alone are ~145KB); Lighthouse ≥ 90 on the
 deployed preview is the real test. Don't add a heavy dependency to the
 initial bundle; lazy-load it like the ribbon.

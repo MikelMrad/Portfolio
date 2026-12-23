@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin()
 /** The old site's Arabic links carried ?lang=ar instead of a /ar prefix. */
 const AR = [{ type: "query" as const, key: "lang", value: "ar" }]
 
+/** ?project=<slug>, how project links looked before /work/<slug>. */
+const PROJECT = [{ type: "query" as const, key: "project", value: "(?<slug>[a-z-]+)" }]
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
@@ -26,6 +29,10 @@ const nextConfig: NextConfig = {
       { source: "/about", has: AR, destination: "/ar/stack", permanent: true },
       { source: "/about", destination: "/stack", permanent: true },
       { source: "/", has: AR, destination: "/ar", permanent: true },
+
+      // Project links shared before each project had its own page.
+      { source: "/", has: PROJECT, destination: "/work/:slug", permanent: true },
+      { source: "/ar", has: PROJECT, destination: "/ar/work/:slug", permanent: true },
 
       // The CV's old address, linked from the old site and probably from emails.
       { source: "/docs/Mikel-Mrad-CV.pdf", destination: "/cv/mikel-mrad-cv.pdf", permanent: true },

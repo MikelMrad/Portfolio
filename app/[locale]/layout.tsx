@@ -11,6 +11,7 @@ import { SITE } from "@/content/site"
 import { BOOT_SCRIPT } from "@/components/intro/boot"
 import { ThemeRegistry } from "@/components/providers/ThemeRegistry"
 import { SmoothScroll } from "@/components/providers/SmoothScroll"
+import { SeamArrival } from "@/components/nav/seamNav"
 import { Nav } from "@/components/nav/Nav"
 
 export function generateStaticParams() {
@@ -18,10 +19,9 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: TONES.dark.bg },
-    { media: "(prefers-color-scheme: light)", color: TONES.light.bg },
-  ],
+  // Dark whatever the system prefers, like the site itself; the nav's theme
+  // toggle keeps it in step with the theme in use.
+  themeColor: TONES.dark.bg,
 }
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -57,6 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <ThemeRegistry dir={dir}>
             <SmoothScroll>
+              <SeamArrival />
               <Nav />
               <main id="main">{children}</main>
             </SmoothScroll>

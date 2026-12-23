@@ -1,6 +1,6 @@
 /**
  * The Stack page's experience timeline, stack and education (docs/brief.md,
- * Stack page). Arabic is stubbed: anything not in `ar` reads in English.
+ * Stack page). Anything missing from `ar` reads in English.
  */
 import type { Locale } from "@/i18n/routing"
 import { localized, type DeepPartial } from "./site"
@@ -52,9 +52,17 @@ const en: Experience = {
   education: "Holy Spirit University of Kaslik (USEK), BSc Computer Science, 2021 to 2024.",
 }
 
-/** [TODO: Arabic] Only the labels exist so far; names and tech stay in Latin script. */
+/** Drafted from the English on Dec 23, 2026. Names and tech stay in Latin script. */
 const ar: DeepPartial<Experience> = {
+  intro: "بيروت، لبنان · من 2024 حتى الآن. منصة للتسجيل في الامتحانات تخدم عدة جهات. 5 بلدان على قاعدة شيفرة واحدة.",
+  roles: [
+    { dates: "فبراير 2026 حتى الآن", title: "مهندس واجهات وقائد فريق تطبيقات الجوال", type: "دوام كامل", summary: "أصبحت قائد فريق الواجهات بعد قيادة مبادرات أساسية في المنصة: مسار تسجيل المدارس، وفئات التعليم، وأداة بناء لوحات التحكم. ثم توليت قيادة تطبيقات الجوال، أقود فريقاً من 3 مهندسين يبني تطبيق iOS وAndroid بـ React Native / Expo، وأطلقت التحقق برمز OTP لإنشاء الحساب واستعادة كلمة المرور من البداية إلى النهاية، من خدمة المصادقة بـ Node.js حتى شاشات التطبيق." },
+    { dates: "مايو 2025 إلى فبراير 2026", title: "مطوّر واجهات", type: "دوام كامل", summary: "توليت تنفيذ ميزات الواجهة في المنصة كلها. صمّمت نظام دفع متعدد البوابات بنمط Strategy يوجّه بين PayPal وPaymob بحسب البلد، وبنيت مسار تتبّع UTM كاملاً ينسب إنفاق إعلانات Meta وGoogle عبر التحويل بين النطاقات." },
+    { dates: "نوفمبر 2024 إلى مايو 2025", title: "مطوّر واجهات", type: "دوام جزئي", summary: "نفّذت ميزات الواجهة لمنصة التسجيل في الامتحانات. بنيت مكوّنات React قابلة لإعادة الاستخدام، وحسّنت منطق اختيار الامتحانات بحسب المجموعة، وساهمت في تحسين لوحة التحكم ومسارات الاستخدام الأساسية. وانتقلت بعدها إلى الدوام الكامل." },
+    { dates: "يوليو 2024 إلى أكتوبر 2024", title: "متدرّب في تطوير الويب", type: "تدريب", summary: "أول دور لي في فريق الهندسة. ساهمت بميزات واجهة فعلية بـ React وNext.js، وبنيت مكوّنات الواجهة ونسّقتها، وأصلحت أخطاء في تجربة التسجيل." },
+  ],
   stack: [{ label: "اللغات" }, { label: "أطر العمل والمكتبات" }, { label: "الحركة والأبعاد الثلاثية" }, { label: "الأدوات والمنصات" }, { label: "الاختبار" }, { label: "قواعد البيانات" }],
+  education: "جامعة الروح القدس الكسليك (USEK)، بكالوريوس في علوم الحاسوب، 2021 إلى 2024.",
 }
 
 export const experience = (locale: Locale): Experience => (locale === "ar" ? localized(en, ar) : en)

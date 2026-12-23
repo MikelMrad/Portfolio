@@ -50,14 +50,53 @@ export function Hero() {
         .fromTo(blocks, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: EASE.reveal, stagger: 0.06, immediateRender: true }, 0.2)
     })
 
-    // Scrolling out, the name drifts up 10% slower than the page. Desktop only.
+    // Scrolling out, the name parts like the curtains: the first line leaves
+    // by the start edge, the second by the end, while both drift up slower
+    // than the page. Desktop only.
     const mm = gsap.matchMedia()
     mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.to("[data-hero-name]", {
-        y: () => scope.offsetHeight * 0.1,
-        ease: "none",
-        scrollTrigger: { trigger: scope, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+      const out = document.documentElement.dir === "rtl" ? 1 : -1
+      gsap.utils.toArray<HTMLElement>("[data-hero-name] > span", scope).forEach((line, i) => {
+        gsap.to(line, {
+          x: () => (i ? -out : out) * innerWidth * 0.16, y: () => scope.offsetHeight * 0.1, ease: "none",
+          scrollTrigger: { trigger: scope, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        })
       })
+    })
+
+    // The name answers the pointer: Funnel Display is a variable font, and the
+    // letters near a mouse gain weight. Fine pointers only, and the ticker
+    // runs only until every letter has settled.
+    mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const letters = gsap.utils.toArray<HTMLElement>("[data-letter]", scope)
+      const weight = letters.map(() => REST)
+      let x = 0, y = 0, near = false, running = false
+      const tick = () => {
+        // Read everything first, then write: one layout a frame.
+        const boxes = letters.map((el) => el.getBoundingClientRect())
+        let moving = false
+        letters.forEach((el, i) => {
+          const b = boxes[i]
+          const d = Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2)) / b.height
+          const target = near ? Math.round(REST + (HEAVY - REST) * Math.exp(-d * d * 2.2)) : REST
+          const next = weight[i] + (target - weight[i]) * 0.12
+          weight[i] = Math.abs(target - next) < 0.5 ? target : next
+          if (weight[i] !== target) moving = true
+          el.style.fontWeight = weight[i] === REST ? "" : weight[i].toFixed(0)
+        })
+        if (!moving) { gsap.ticker.remove(tick); running = false }
+      }
+      const wake = () => { if (!running) { running = true; gsap.ticker.add(tick) } }
+      const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; near = true; wake() }
+      const leave = () => { near = false; wake() }
+      scope.addEventListener("pointermove", move)
+      scope.addEventListener("pointerleave", leave)
+      return () => {
+        scope.removeEventListener("pointermove", move)
+        scope.removeEventListener("pointerleave", leave)
+        gsap.ticker.remove(tick)
+        letters.forEach((el) => { el.style.fontWeight = "" })
+      }
     })
 
     return () => { stop(); splits.forEach((s) => s.revert()); mm.revert() }
@@ -74,14 +113,14 @@ export function Hero() {
       <Spacer />
       <Row>
         <Name data-hero-name dir="ltr" aria-label={`${t("first")} ${t("last")}`}>
-          <span aria-hidden>{t("first")}</span>
-          <Indent aria-hidden>{t("last")}</Indent>
+          <span aria-hidden><Letters>{t("first")}</Letters></span>
+          <Indent aria-hidden><Letters>{t("last")}</Letters></Indent>
         </Name>
 
         <Meta>
           {/* dir="auto": until the Arabic copy exists, /ar shows these in
               English, and a right-to-left run would move their full stops. */}
-          <Label data-hero-in="lines" dir="auto">{t("label")}</Label>
+          <Label data-hero-in="lines" dir="auto">{t("label").replaceAll(" · ", "\u00a0· ")}</Label>
           <Lead data-hero-in="lines" dir="auto">{t("line")}</Lead>
           <Support data-hero-in="lines" dir="auto">{t("support")}</Support>
           <Status data-hero-in="block"><Dot aria-hidden />{t("status")}</Status>
@@ -99,8 +138,16 @@ export function Hero() {
   )
 }
 
+/** The name's weight at rest, and right under the pointer. */
+const REST = 400, HEAVY = 760
+
+/** Inline spans, not blocks: the letters keep their kerning at rest. */
+const Letters = ({ children }: { children: string }) => [...children].map((c, i) => <span key={i} data-letter>{c}</span>)
+
 const Section = styled("section")({
   minHeight: "100svh", display: "flex", flexDirection: "column",
+  // The name parts sideways as it leaves; it must not widen the page.
+  overflowX: "clip",
   paddingTop: LAYOUT.nav.mobile, paddingBottom: 24, paddingInline: LAYOUT.margin.mobile,
   // Hidden until GSAP takes over; without JavaScript (no html.js) it is simply there.
   ".js & [data-hero-in]": { visibility: "hidden" },
@@ -115,6 +162,7 @@ const Row = styled("div")({
 
 const Name = styled("h1")({
   ...TYPE.display,
+  "@media (max-width: 767px)": { fontSize: "min(23vw, 128px)" },
   // The name stays Latin and keeps its line-height in Arabic too.
   '[lang="ar"] &': { lineHeight: 0.88, letterSpacing: "-0.045em" },
   flex: "999 1 560px", margin: 0, willChange: "transform",
@@ -140,7 +188,7 @@ const Status = styled("p")({ ...TYPE.label, margin: 0, display: "flex", alignIte
 
 const Dot = styled("i")({ width: 7, height: 7, borderRadius: "50%", background: tone("accent"), flex: "none" })
 
-const Ctas = styled("div")({ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap", marginTop: 8 })
+const Ctas = styled("div")({ display: "flex", alignItems: "center", gap: "12px 28px", flexWrap: "wrap", marginTop: 8 })
 
 const Primary = styled("a")({
   ...TYPE.label,

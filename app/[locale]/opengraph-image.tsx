@@ -30,8 +30,9 @@ const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 124 76" wid
   + `<circle cx="60" cy="64" r="2.2" fill="${accent}"/></svg>`
 
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: "hero" })
+  await params
+  // English in both: the image renderer can't shape Arabic script.
+  const t = await getTranslations({ locale: "en", namespace: "hero" })
   const [display, mono] = await Promise.all([
     readFile(join(process.cwd(), "assets/fonts/FunnelDisplay-Regular.ttf")),
     readFile(join(process.cwd(), "assets/fonts/FragmentMono-Regular.ttf")),

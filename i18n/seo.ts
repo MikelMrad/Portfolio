@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { SITE } from "@/content/site"
 import type { Locale } from "./routing"
 
-export type PagePath = "" | "/pricing" | "/stack"
+export type PagePath = "" | "/pricing" | "/stack" | `/work/${string}`
 
 const urlOf = (locale: Locale, path: PagePath) => (locale === "ar" ? `/ar${path}` : path || "/")
 
@@ -17,8 +17,8 @@ export function alternates(locale: Locale, path: PagePath): Metadata["alternates
  * image is drawn by app/[locale]/opengraph-image.tsx; it is named here too
  * because a page's own `openGraph` replaces its parent's whole, image and all.
  */
-export function pageMeta(locale: Locale, path: PagePath, title: string, description: string): Metadata {
-  const image = { url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: SITE.name }
+export function pageMeta(locale: Locale, path: PagePath, title: string, description: string, preview?: { url: string; width: number; height: number; alt: string }): Metadata {
+  const image = preview ?? { url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: SITE.name }
   return {
     title,
     description,

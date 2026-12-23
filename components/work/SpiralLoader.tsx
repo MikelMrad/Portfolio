@@ -163,7 +163,7 @@ const smoothstep = (a: number, b: number, x: number) => {
 const Root = styled("div")({
   position: "absolute", inset: 0, pointerEvents: "none",
   transition: "opacity 600ms ease",
-  "[data-ready] > &": { opacity: 0 },
+  "[data-ready] &": { opacity: 0 },
   "& svg": { position: "absolute", inset: 0, display: "block" },
   "& .base": { fill: tone("bg"), stroke: tone("line"), strokeWidth: 1 },
   "& .glow": { fill: "none", stroke: tone("inkSubtle"), strokeWidth: 1 },
