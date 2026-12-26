@@ -44,6 +44,7 @@ const en: Experience = {
   stack: [
     { label: "Languages", items: ["TypeScript", "JavaScript", "Java", "C++", "HTML", "CSS"] },
     { label: "Frameworks & libraries", items: ["Next.js", "React", "React Native", "Node.js", "Express", "Redux", "GraphQL", "Apollo Client", "MUI", "Emotion", "Tailwind", "Shopify Liquid"] },
+    { label: "AI", items: ["Claude Code", "Claude subagents & skills", "MCP", "ChatGPT", "fal.ai API"] },
     { label: "Motion & 3D", items: ["GSAP", "Three.js", "React Three Fiber", "Lenis", "Framer Motion"] },
     { label: "Tools & platforms", items: ["Git", "Docker", "Figma", "Postman", "Shopify", "Vercel", "Cloudflare", "EmailJS", "Zustand", "next-intl", "Meta Pixel", "GA4", "Photoshop"] },
     { label: "Testing", items: ["Vitest", "Playwright"] },
@@ -61,7 +62,7 @@ const ar: DeepPartial<Experience> = {
     { dates: "نوفمبر 2024 إلى مايو 2025", title: "مطوّر واجهات", type: "دوام جزئي", summary: "نفّذت ميزات الواجهة لمنصة التسجيل في الامتحانات. بنيت مكوّنات React قابلة لإعادة الاستخدام، وحسّنت منطق اختيار الامتحانات بحسب المجموعة، وساهمت في تحسين لوحة التحكم ومسارات الاستخدام الأساسية. وانتقلت بعدها إلى الدوام الكامل." },
     { dates: "يوليو 2024 إلى أكتوبر 2024", title: "متدرّب في تطوير الويب", type: "تدريب", summary: "أول دور لي في فريق الهندسة. ساهمت بميزات واجهة فعلية بـ React وNext.js، وبنيت مكوّنات الواجهة ونسّقتها، وأصلحت أخطاء في تجربة التسجيل." },
   ],
-  stack: [{ label: "اللغات" }, { label: "أطر العمل والمكتبات" }, { label: "الحركة والأبعاد الثلاثية" }, { label: "الأدوات والمنصات" }, { label: "الاختبار" }, { label: "قواعد البيانات" }],
+  stack: [{ label: "اللغات" }, { label: "أطر العمل والمكتبات" }, { label: "الذكاء الاصطناعي" }, { label: "الحركة والأبعاد الثلاثية" }, { label: "الأدوات والمنصات" }, { label: "الاختبار" }, { label: "قواعد البيانات" }],
   education: "جامعة الروح القدس الكسليك (USEK)، بكالوريوس في علوم الحاسوب، 2021 إلى 2024.",
 }
 

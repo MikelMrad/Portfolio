@@ -487,6 +487,7 @@ Intro line: *Beirut, Lebanon · 2024 to present. Multi-tenant exam-registration 
 | --- | --- |
 | Languages | TypeScript, JavaScript, Java, C++, HTML, CSS |
 | Frameworks & libraries | Next.js, React, React Native, Node.js, Express, Redux, GraphQL, Apollo Client, MUI, Emotion, Tailwind, Shopify Liquid |
+| AI | Claude Code, Claude subagents & skills, MCP, ChatGPT, fal.ai API |
 | Motion & 3D | GSAP, Three.js, React Three Fiber, Lenis, Framer Motion |
 | Tools & platforms | Git, Docker, Figma, Postman, Shopify, Vercel, Cloudflare, EmailJS, Zustand, next-intl, Meta Pixel, GA4, Photoshop |
 | Testing | Vitest, Playwright |
