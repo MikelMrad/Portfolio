@@ -212,9 +212,9 @@ const SOURCES: Source[] = [
     url: "https://theoutletslb.com",
     tags: ["Shopify", "Liquid"],
     ...shots("the-outlets", "The Outlets", {
-      desktop: "home page with the gadget and anime outlets side by side",
+      desktop: "home page with the pink anime and red gadget mascots plugged into each other",
       mobile: "three phone screens: the home, a product and a collection",
-      overlays: ["a product page for 3D anime lamps", "the Gadget Outlet collection", "the anime products row", "frequently asked questions"],
+      overlays: ["a product page for 3D anime lamps", "the Gadget Outlet collection", "shop by price and how ordering works", "frequently asked questions above the large wordmark"],
     }),
     en: {
       title: "The Outlets",
